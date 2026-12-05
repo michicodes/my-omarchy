@@ -66,8 +66,17 @@ Set up for a German ISO keyboard with Mac keycaps (NuPhy Air75):
 - **German (Mac) layout**, so the keycaps are right: `AltGr + L` = @,
   `AltGr + 5/6` = [ ], `AltGr + 8/9` = { }, `AltGr + 7` = |, `AltGr + E` = €.
   The left Option key stays a normal Alt.
-- **`Super + T` opens a new tab** (sends `Ctrl + T` to the focused app), like
-  `⌘ T` on a Mac. This replaces Omarchy's floating/tiling toggle.
+- **`Super` works like `⌘`.** App shortcuts send the matching `Ctrl` chord:
+  `Super + W T N Z F S O P R L` and `Super + Shift + T N Z` (close tab, new tab,
+  undo, find, save, reload, address bar, reopen tab, private window, redo…).
+  Terminals get their `Ctrl + Shift` variant, or nothing where `Ctrl` would
+  mean something else (undo, save…).
+- **Text navigation:** `Super + ←/→` line start/end, `Super + ↑/↓` document
+  start/end, add `Shift` to select.
+- **Windows:** `Super + Q` close, `Super + H`/`M` minimize, `Super + Tab` next
+  window, `Super + Ctrl + F` full screen.
+- **`Super + Space` opens the app launcher** (Spotlight); the Omarchy menu
+  moves to `Super + Alt + Space`.
 
 ### 📸 Screenshots, macOS style
 Omarchy's screenshot tool (Omasnap) on the keys a Mac uses, with `Super` as `⌘`:

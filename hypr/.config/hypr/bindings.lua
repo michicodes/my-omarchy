@@ -42,15 +42,77 @@ o.bind("CTRL + ALT + RIGHT", "Snap window: right two-thirds", "~/.local/bin/snap
 o.bind("CTRL + ALT + UP", "Snap window: left half", "~/.local/bin/snap-window 0 0.5")
 o.bind("CTRL + ALT + DOWN", "Snap window: right half", "~/.local/bin/snap-window 0.5 0.5")
 
--- macOS habit: Super+T opens a new tab (sends Ctrl+T to the focused app)
--- instead of Omarchy's floating/tiling toggle. Same down/up trick as
--- Omarchy's universal copy/paste, so no synthetic key gets stuck.
-o.rebind("SUPER + T", "New tab", function()
-  hl.dispatch(hl.dsp.send_key_state({ mods = "CTRL", key = "T", state = "down" }))
+-- macOS habits: Super acts like Cmd. App shortcuts are forwarded as the
+-- matching Ctrl chord (terminals get their Ctrl+Shift variant, or nothing
+-- when the Ctrl chord would mean something else there, like Ctrl+Z).
+-- Same down/up trick as Omarchy's universal copy/paste, so no synthetic key
+-- gets stuck. Super+Q (close window), Super+C/V/X/A (clipboard, select all)
+-- and Super+M (minimize) already match macOS in Omarchy.
+local function press(mods, key)
+  hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))
   hl.timer(function()
-    hl.dispatch(hl.dsp.send_key_state({ mods = "CTRL", key = "T", state = "up" }))
+    hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "up" }))
   end, { timeout = 50, type = "oneshot" })
-end)
+end
+
+local function in_terminal()
+  local window = hl.get_active_window()
+  for _, tag in ipairs((window and window.tags) or {}) do
+    if tag:gsub("%*$", "") == "terminal" then
+      return true
+    end
+  end
+  return false
+end
+
+-- app = { mods, key }; term = { mods, key } or nil to do nothing in terminals.
+local function mac(keys, description, app, term)
+  o.rebind(keys, description, function()
+    if in_terminal() then
+      if term then press(term[1], term[2]) end
+    else
+      press(app[1], app[2])
+    end
+  end)
+end
+
+local CS = "CTRL SHIFT"
+mac("SUPER + W", "Close tab", { "CTRL", "W" }, { CS, "W" })
+mac("SUPER + T", "New tab", { "CTRL", "T" }, { CS, "T" })
+mac("SUPER + SHIFT + T", "Reopen closed tab", { CS, "T" })
+mac("SUPER + N", "New window", { "CTRL", "N" }, { CS, "N" })
+mac("SUPER + SHIFT + N", "New private window", { CS, "N" })
+mac("SUPER + Z", "Undo", { "CTRL", "Z" })
+mac("SUPER + SHIFT + Z", "Redo", { CS, "Z" })
+mac("SUPER + F", "Find", { "CTRL", "F" }, { CS, "F" })
+mac("SUPER + S", "Save", { "CTRL", "S" })
+mac("SUPER + O", "Open", { "CTRL", "O" })
+mac("SUPER + P", "Print", { "CTRL", "P" })
+mac("SUPER + R", "Reload", { "CTRL", "R" })
+mac("SUPER + L", "Address bar", { "CTRL", "L" })
+
+-- Text navigation: Cmd+arrows jump to line/document start and end, with
+-- Shift to select. (Replaces Omarchy's focus/swap-window arrows, which the
+-- floating layout doesn't use.)
+mac("SUPER + LEFT", "Line start", { "", "Home" }, { "", "Home" })
+mac("SUPER + RIGHT", "Line end", { "", "End" }, { "", "End" })
+mac("SUPER + UP", "Document start", { "CTRL", "Home" })
+mac("SUPER + DOWN", "Document end", { "CTRL", "End" })
+mac("SUPER + SHIFT + LEFT", "Select to line start", { "SHIFT", "Home" })
+mac("SUPER + SHIFT + RIGHT", "Select to line end", { "SHIFT", "End" })
+mac("SUPER + SHIFT + UP", "Select to document start", { CS, "Home" })
+mac("SUPER + SHIFT + DOWN", "Select to document end", { CS, "End" })
+
+-- Window keys in their macOS spots.
+o.rebind("SUPER + CTRL + F", "Full screen", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+o.rebind("SUPER + H", "Hide (minimize to the dock)", "omarchy-hyprland-window-minimize")
+o.rebind("SUPER + TAB", "Next window", hl.dsp.window.cycle_next())
+o.rebind("SUPER + SHIFT + TAB", "Previous window", hl.dsp.window.cycle_next({ next = false }))
+
+-- Spotlight: Super+Space opens the app launcher; the Omarchy menu moves to
+-- Super+Alt+Space.
+o.rebind("SUPER + SPACE", "Apps", { ipc = "omarchy.dock.apps" })
+o.rebind("SUPER + ALT + SPACE", "Omarchy menu", { menu = "root" })
 
 -- Workspaces are switched by mouse swipe and the overview only (see
 -- workspaces.lua and mx-gesture), so free up Super + 1..0 and their
