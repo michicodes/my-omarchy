@@ -123,3 +123,7 @@ keeps improving the base.
 - [omarchy-zones](https://github.com/austinwilkerson/omarchy-zones) by Austin Wilkerson
 - [hyprexpo](https://github.com/sandwichfarm/hyprexpo) by sandwich.farm
 - [Solaar](https://github.com/pwr-Solaar/Solaar)
+
+## License
+
+[MIT](LICENSE). The patched plugin and hyprexpo keep their own licenses.
