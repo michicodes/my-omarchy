@@ -119,6 +119,14 @@ for workspace = 1, 10 do
   hl.unbind("SUPER + SHIFT + ALT + " .. key)
 end
 
+-- Cmd +/-/0 zoom (key codes for the German layout's + - 0 keys). Super+-
+-- was Omarchy's "monitor scaling up", far too easy to hit by accident;
+-- scaling down stays on Super+Alt+-. Below the workspace loop, which
+-- unbinds Super+0.
+mac("SUPER + code:35", "Zoom in", { "CTRL", "plus" }, { "CTRL", "plus" })
+mac("SUPER + code:61", "Zoom out", { "CTRL", "minus" }, { "CTRL", "minus" })
+mac("SUPER + code:19", "Reset zoom", { "CTRL", "0" }, { "CTRL", "0" })
+
 -- macOS-style screenshots (key codes, so they work on any layout; Super+Shift+3/4/5
 -- are free since the workspace-number keys are unbound above):
 --   Super+Shift+3  whole screen, saved   Super+Ctrl+Shift+3  whole screen, clipboard only
