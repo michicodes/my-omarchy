@@ -41,3 +41,13 @@ o.bind("CTRL + ALT + LEFT", "Snap window: left third", "~/.local/bin/snap-window
 o.bind("CTRL + ALT + RIGHT", "Snap window: right two-thirds", "~/.local/bin/snap-window 0.3333333 0.6666667")
 o.bind("CTRL + ALT + UP", "Snap window: left half", "~/.local/bin/snap-window 0 0.5")
 o.bind("CTRL + ALT + DOWN", "Snap window: right half", "~/.local/bin/snap-window 0.5 0.5")
+
+-- macOS habit: Super+T opens a new tab (sends Ctrl+T to the focused app)
+-- instead of Omarchy's floating/tiling toggle. Same down/up trick as
+-- Omarchy's universal copy/paste, so no synthetic key gets stuck.
+o.rebind("SUPER + T", "New tab", function()
+  hl.dispatch(hl.dsp.send_key_state({ mods = "CTRL", key = "T", state = "down" }))
+  hl.timer(function()
+    hl.dispatch(hl.dsp.send_key_state({ mods = "CTRL", key = "T", state = "up" }))
+  end, { timeout = 50, type = "oneshot" })
+end)

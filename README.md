@@ -52,6 +52,15 @@ again to put the window back where it was.
 | `Ctrl Alt ↑`          | left half              |
 | `Ctrl Alt ↓`          | right half             |
 
+### 🔤 Keyboard
+Set up for a German ISO keyboard with Mac keycaps (NuPhy Air75):
+
+- **German (Mac) layout**, so the keycaps are right: `AltGr + L` = @,
+  `AltGr + 5/6` = [ ], `AltGr + 8/9` = { }, `AltGr + 7` = |, `AltGr + E` = €.
+  The left Option key stays a normal Alt.
+- **`Super + T` opens a new tab** (sends `Ctrl + T` to the focused app), like
+  `⌘ T` on a Mac. This replaces Omarchy's floating/tiling toggle.
+
 ### 🖱️ MX Master gestures + workspace overview
 [Solaar](https://github.com/pwr-Solaar/Solaar) hands the thumb (gesture)
 button of a Logitech MX Master to [`mx-gesture`](bin/.local/bin/mx-gesture)
