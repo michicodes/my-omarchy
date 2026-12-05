@@ -122,6 +122,18 @@ How theming is organised here:
   [`backgrounds.txt`](themes/michi.codes/backgrounds.txt) lists them and the
   installer downloads them from wallhaven.
 
+### 🖥️ Logo + fastfetch
+The logo (top of this page, [`assets/logo.svg`](assets/logo.svg)) is the particle
+network from the michi.codes background grown as a sunflower: ordered Fibonacci
+spirals at the centre dissolving into chaos at the rim, teal with Rosa sparks,
+glowing at different depths. [`tools/network.py`](tools/network.py) draws it.
+
+`fastfetch` shows it as an image (Ghostty speaks the kitty graphics protocol),
+and so does Omarchy's About screen, which uses the same config. The info keys
+are teal instead of Omarchy's green.
+
+![fastfetch with the michi.codes logo](assets/fastfetch.png)
+
 ### 🧹 Dock
 The dock is hidden and slides in over windows when you hover the screen edge,
 so only the top bar takes up space.
@@ -159,6 +171,8 @@ hypr/.config/hypr/       Hyprland overrides (loaded after Omarchy's defaults)
 solaar/.config/solaar/   mouse gesture rules
 bin/.local/bin/          snap-window, mx-gesture
 theme/.config/omarchy/   T3 Code theme template + theme-set hook
+fastfetch/.config/       fastfetch config and logo
+tools/network.py         draws the logo
 install.d/               third-party plugins, the theme
 themes/michi.codes/      the Omarchy theme's palette and wallpaper list (copied, not linked)
 patches/                 local changes to the snap zones plugin
