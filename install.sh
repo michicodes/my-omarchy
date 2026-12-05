@@ -6,7 +6,7 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-STOW_PACKAGES=(hypr solaar bin shell)
+STOW_PACKAGES=(hypr solaar bin)
 
 step() { printf '\n\033[1;35m==>\033[0m \033[1m%s\033[0m\n' "$*"; }
 warn() { printf '\033[1;33mwarning:\033[0m %s\n' "$*" >&2; }
@@ -36,9 +36,8 @@ stow --dir "$REPO" --target "$HOME" --no-folding --restow "${STOW_PACKAGES[@]}"
 step "Applying Omarchy settings"
 omarchy hyprland workspace layout default floating
 omarchy dock visibility hidden
-# Bar: my clone of the workspaces widget (only 1-4) replaces the built-in one.
-omarchy-shell shell rescanPlugins >/dev/null 2>&1 || true
-omarchy plugin enable michi.workspaces || warn "couldn't enable the michi.workspaces bar widget"
+# No workspace numbers in the bar: switching is by swipe and overview.
+omarchy plugin disable omarchy.workspaces
 
 step "Running install.d scripts"
 for script in "$REPO"/install.d/*.sh; do
