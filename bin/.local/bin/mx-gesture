@@ -10,7 +10,7 @@ Usage (from Solaar rules):
   mx-gesture release   button up
 
 While the button is held the pointer stays put, and:
-  swipe right / left   previous / next workspace on this monitor (natural direction)
+  swipe right / left   previous / next workspace, 1-4 (natural direction)
   swipe up             workspace overview (hyprexpo)
   click, no swipe      workspace overview (hyprexpo)
 One action per press, like a swipe between Spaces on macOS.
@@ -26,6 +26,7 @@ import time
 SWIPE_PX = 40  # pointer travel (logical px) that counts as a swipe
 CLICK_PX = 12  # less travel than this on release counts as a click
 DOMINANCE = 1.5  # the main direction must beat the other by this factor
+WORKSPACES = 4  # swipes stay within workspaces 1..WORKSPACES (no wrap-around)
 POLL_S = 0.004
 MAX_HOLD_S = 10  # stop tracking even if the release never arrives
 
@@ -61,8 +62,11 @@ def warp(x, y):
     lua(f"hl.dispatch(hl.dsp.cursor.move({{ x = {x}, y = {y} }}))")
 
 
-def workspace(direction):
-    lua(f'hl.dispatch(hl.dsp.focus({{ workspace = "m{direction}1" }}))')
+def workspace(step):
+    current = json.loads(hypr("j/activeworkspace"))["id"]
+    target = max(1, min(WORKSPACES, current + step))
+    if target != current:
+        lua(f'hl.dispatch(hl.dsp.focus({{ workspace = "{target}" }}))')
 
 
 def overview():
@@ -115,7 +119,7 @@ def press():
             warp(*start)  # keep the pointer still while the button is held
         if not fired:
             if abs(dx) >= SWIPE_PX and abs(dx) > DOMINANCE * abs(dy):
-                workspace("-" if dx > 0 else "+")  # natural: the desktop follows your hand
+                workspace(-1 if dx > 0 else 1)  # natural: the desktop follows your hand
                 fired = True
             elif -dy >= SWIPE_PX and -dy > DOMINANCE * abs(dx):
                 overview()

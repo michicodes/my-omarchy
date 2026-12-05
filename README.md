@@ -20,6 +20,14 @@ titlebars show up on floating windows. Gaps and borders are off; unfocused
 windows are dimmed instead so you can still tell where focus is. Switching
 workspaces slides sideways, like swiping between Spaces on macOS.
 
+### 🔢 Four workspaces
+I only use a handful, so it's four: the overview is a fixed 2×2 grid of
+workspaces 1–4, swipes stop at the first and last, and the bar shows just 1–4
+(a clone of Omarchy's workspaces widget in
+[`shell/`](shell/.config/omarchy/plugins/michi.workspaces)). Workspaces are
+switched by mouse swipe and the overview only, so the `Super + 1…0` keys are
+unbound.
+
 ### 🧲 Drag-to-snap zones
 Uses the [Floating Snap Zones](https://github.com/austinwilkerson/omarchy-zones)
 shell plugin. Drag a window and drop it into a zone. Edges snap too: left/right
@@ -111,6 +119,7 @@ Then log out and back in once. `install.sh` is safe to run again. It:
 hypr/.config/hypr/       Hyprland overrides (loaded after Omarchy's defaults)
 solaar/.config/solaar/   mouse gesture rules
 bin/.local/bin/          snap-window, mx-gesture
+shell/.config/omarchy/   bar widget (workspaces 1-4)
 install.d/               third-party plugins
 patches/                 local changes to the snap zones plugin
 state/                   seed files copied (not linked) into ~/.local/state

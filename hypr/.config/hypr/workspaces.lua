@@ -40,3 +40,21 @@ hl.config({
 o.window("cursor", { scrolling_width = 0.667 })
 o.window("chromium", { scrolling_width = 0.333 })
 o.window("org.omarchy.agent", { scrolling_width = 0.333 })
+
+-- Keep to four workspaces: the overview is a fixed 2x2 grid of 1-4
+-- (empty ones included), and mouse swipes stop at 1 and 4 (see mx-gesture).
+-- Guarded because the plugin is loaded by hyprpm just after the config.
+if hl.plugin and hl.plugin.hyprexpo then
+  hl.config({
+    plugin = {
+      hyprexpo = {
+        columns = 2,
+        rows = 2,
+        workspace_method = "first 1",
+        skip_empty = 0,
+        max_workspace = 4,
+        overview_mode = "grid",
+      },
+    },
+  })
+end

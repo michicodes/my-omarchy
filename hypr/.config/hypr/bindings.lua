@@ -51,3 +51,13 @@ o.rebind("SUPER + T", "New tab", function()
     hl.dispatch(hl.dsp.send_key_state({ mods = "CTRL", key = "T", state = "up" }))
   end, { timeout = 50, type = "oneshot" })
 end)
+
+-- Workspaces are switched by mouse swipe and the overview only (see
+-- workspaces.lua and mx-gesture), so free up Super + 1..0 and their
+-- move-window variants.
+for workspace = 1, 10 do
+  local key = "code:" .. tostring(workspace + 9)
+  hl.unbind("SUPER + " .. key)
+  hl.unbind("SUPER + SHIFT + " .. key)
+  hl.unbind("SUPER + SHIFT + ALT + " .. key)
+end
