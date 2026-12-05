@@ -44,11 +44,15 @@ for script in "$REPO"/install.d/*.sh; do
 done
 
 step "Diverting the MX Master gesture button to Solaar"
-if solaar config "MX Master" divert-keys "Mouse Gesture Button" "Mouse Gestures" >/dev/null 2>&1; then
+# A plain button press/release (not Solaar's "Mouse Gestures", which only act on
+# release); mx-gesture does the rest. Stop a running Solaar first, or it writes
+# its old setting back to config.yaml. It starts again at login.
+pkill -x solaar 2>/dev/null && sleep 1 || true
+if solaar config "MX Master" divert-keys "Mouse Gesture Button" Diverted >/dev/null 2>&1; then
   echo "  done"
 else
   warn "no MX Master found (is it connected?). Run this later:"
-  warn '  solaar config "MX Master" divert-keys "Mouse Gesture Button" "Mouse Gestures"'
+  warn '  solaar config "MX Master" divert-keys "Mouse Gesture Button" Diverted'
 fi
 
 if command -v hyprctl >/dev/null && hyprctl version >/dev/null 2>&1; then

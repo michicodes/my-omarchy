@@ -53,8 +53,11 @@ again to put the window back where it was.
 | `Ctrl Alt ↓`          | right half             |
 
 ### 🖱️ MX Master gestures + workspace overview
-[Solaar](https://github.com/pwr-Solaar/Solaar) takes over the thumb (gesture)
-button of a Logitech MX Master ([`rules.yaml`](solaar/.config/solaar/rules.yaml)):
+[Solaar](https://github.com/pwr-Solaar/Solaar) hands the thumb (gesture)
+button of a Logitech MX Master to [`mx-gesture`](bin/.local/bin/mx-gesture)
+([`rules.yaml`](solaar/.config/solaar/rules.yaml)). While the button is held
+the pointer stays put, and a swipe acts **the moment you make it** instead of
+on release (which is all Solaar's built-in gestures can do):
 
 | Gesture                       | Action                              |
 | ----------------------------- | ----------------------------------- |
@@ -98,7 +101,7 @@ Then log out and back in once. `install.sh` is safe to run again. It:
 ```
 hypr/.config/hypr/       Hyprland overrides (loaded after Omarchy's defaults)
 solaar/.config/solaar/   mouse gesture rules
-bin/.local/bin/          snap-window
+bin/.local/bin/          snap-window, mx-gesture
 install.d/               third-party plugins
 patches/                 local changes to the snap zones plugin
 state/                   seed files copied (not linked) into ~/.local/state
