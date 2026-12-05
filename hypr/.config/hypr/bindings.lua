@@ -61,3 +61,16 @@ for workspace = 1, 10 do
   hl.unbind("SUPER + SHIFT + " .. key)
   hl.unbind("SUPER + SHIFT + ALT + " .. key)
 end
+
+-- macOS-style screenshots (key codes, so they work on any layout; Super+Shift+3/4/5
+-- are free since the workspace-number keys are unbound above):
+--   Super+Shift+3  whole screen, saved   Super+Ctrl+Shift+3  whole screen, clipboard only
+--   Super+Shift+4  click a window or drag a region (Omasnap "smart")
+--                                        Super+Ctrl+Shift+4  same, clipboard only
+--   Super+Shift+5  capture menu (screenshot modes, screen recording, OCR, QR)
+-- A shot is saved to ~/Pictures/Screenshots, copied, and shown with Open/Edit buttons.
+o.bind("SUPER + SHIFT + code:12", "Screenshot: whole screen", "omarchy-capture-screenshot fullscreen save")
+o.bind("SUPER + CTRL + SHIFT + code:12", "Screenshot: whole screen to clipboard", "omarchy-capture-screenshot fullscreen copy")
+o.bind("SUPER + SHIFT + code:13", "Screenshot: window or region", "omarchy-capture-screenshot smart")
+o.bind("SUPER + CTRL + SHIFT + code:13", "Screenshot: window or region to clipboard", "omarchy-capture-screenshot smart copy")
+o.bind("SUPER + SHIFT + code:14", "Capture menu", { menu = "capture" })
