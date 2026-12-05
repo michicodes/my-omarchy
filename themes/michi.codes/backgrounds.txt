@@ -1,0 +1,7 @@
+# Wallpapers for the michi.codes theme, downloaded by install.d/30-theme.sh
+# (not stored in this repo: they're other people's photos). From wallhaven.cc.
+# <file name>                 <url>
+1-teal-network.jpg   https://w.wallhaven.cc/full/ey/wallhaven-ey6k28.jpg
+2-aurora.jpg         https://w.wallhaven.cc/full/r7/wallhaven-r71pwj.jpg
+3-night-lake.jpg     https://w.wallhaven.cc/full/ym/wallhaven-ymd57k.jpg
+4-starry-peaks.jpg   https://w.wallhaven.cc/full/yq/wallhaven-yqv5zd.jpg

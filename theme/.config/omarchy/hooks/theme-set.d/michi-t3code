@@ -1,0 +1,37 @@
+#!/bin/bash
+# Publish my own T3 Code theme ("michi.codes") next to Omarchy's "omarchy" one,
+# and pick it while the michi.codes Omarchy theme is active.
+#
+# Omarchy renders ~/.config/omarchy/themed/michi-t3code.json.tpl from the
+# current palette on every theme switch; this adds Omarchy's T3 chrome CSS
+# (fonts, corners, menus) under my own CSS, writes the result atomically (T3
+# Code watches the file and retints live), and switches T3 Code's theme.
+set -euo pipefail
+
+theme_slug="${1:-}"
+state="$HOME/.local/state/omarchy/current/theme"
+themes_dir="${T3CODE_HOME:-$HOME/.t3}/userdata/themes"
+target="$themes_dir/michi-codes.json"
+
+[[ -d ${T3CODE_HOME:-$HOME/.t3}/userdata ]] || exit 0 # T3 Code not installed
+[[ -f $state/michi-t3code.json ]] || exit 0
+
+radius=$(hyprctl -j getoption decoration:rounding 2>/dev/null | jq -r '.int // 0' 2>/dev/null || echo 0)
+[[ $radius =~ ^[0-9]+$ ]] || radius=0
+chrome=":root { --omarchy-radius: ${radius}px; }"$'\n'
+(( radius == 0 )) && chrome+='*, *::before, *::after { border-radius: 0 !important; }'$'\n'
+[[ -f $state/t3code.css ]] && chrome+=$(<"$state/t3code.css")
+
+mkdir -p "$themes_dir"
+tmp=$(mktemp "$target.XXXXXX")
+trap 'rm -f "$tmp"' EXIT
+jq --arg chrome "$chrome" '.css = $chrome + "\n" + (.css // "")' "$state/michi-t3code.json" >"$tmp"
+mv "$tmp" "$target"
+trap - EXIT
+
+command -v t3 >/dev/null || exit 0
+if [[ $theme_slug == "michi.codes" ]]; then
+  t3 theme set michi-codes >/dev/null 2>&1 || true
+else
+  t3 theme set omarchy >/dev/null 2>&1 || true
+fi

@@ -69,6 +69,19 @@ Set up for a German ISO keyboard with Mac keycaps (NuPhy Air75):
 - **`Super + T` opens a new tab** (sends `Ctrl + T` to the focused app), like
   `⌘ T` on a Mac. This replaces Omarchy's floating/tiling toggle.
 
+### 📸 Screenshots, macOS style
+Omarchy's screenshot tool (Omasnap) on the keys a Mac uses, with `Super` as `⌘`:
+
+| Keys                  | Captures                                          |
+| --------------------- | ------------------------------------------------- |
+| `Super Shift 3`       | the whole screen, saved                           |
+| `Super Shift 4`       | drag a region or click a window                   |
+| `Super Shift 5`       | capture menu: screenshot modes, recording, OCR, QR |
+| add `Ctrl` (3 or 4)   | the same, to the clipboard only                   |
+
+Shots land in `~/Pictures/Screenshots` and on the clipboard, with Open and Edit
+buttons in the notification.
+
 ### 🖱️ MX Master gestures + workspace overview
 [Solaar](https://github.com/pwr-Solaar/Solaar) hands the thumb (gesture)
 button of a Logitech MX Master to [`mx-gesture`](bin/.local/bin/mx-gesture)
@@ -83,6 +96,31 @@ on release (which is all Solaar's built-in gestures can do):
 
 The overview is [hyprexpo](https://github.com/sandwichfarm/hyprexpo), a
 Hyprland plugin installed with `hyprpm`.
+
+### 🎨 Theme: michi.codes
+My own Omarchy theme: Tokyo Night's dark, with the teal `#29B7B3` from
+[michi.codes](https://michi.codes) as the accent and macOS's Rosa `#F74F9E` as
+the secondary accent. The palette is
+[`themes/michi.codes/colors.toml`](themes/michi.codes/colors.toml); Omarchy
+themes the terminal, editors, bar, borders and the rest from it.
+
+How theming is organised here:
+
+- **One palette** is the source of truth. Everything else is generated from it.
+- **Apps Omarchy themes** (terminals, Neovim, btop, Chromium, …) are left to
+  Omarchy.
+- **Apps with my own design** get a separate, named theme next to the app's
+  original, which stays untouched. The first is T3 Code: an Omarchy template
+  ([`michi-t3code.json.tpl`](theme/.config/omarchy/themed/michi-t3code.json.tpl))
+  rendered from the palette on every theme switch, and a
+  [theme-set hook](theme/.config/omarchy/hooks/theme-set.d/michi-t3code) that
+  publishes it as T3 Code's `michi-codes` theme. Tokyo Night surfaces, teal
+  text, icons and buttons, a muted teal for secondary text and toggled buttons,
+  Rosa for links and inline code. Switching to any other Omarchy theme puts T3
+  Code back on Omarchy's own theme.
+- **Wallpapers** aren't stored here (they're other people's photos);
+  [`backgrounds.txt`](themes/michi.codes/backgrounds.txt) lists them and the
+  installer downloads them from wallhaven.
 
 ### 🧹 Dock
 The dock is hidden and slides in over windows when you hover the screen edge,
@@ -106,7 +144,8 @@ Then log out and back in once. `install.sh` is safe to run again. It:
 2. links the config files into `~` with [GNU Stow](https://www.gnu.org/software/stow/)
    (any file already there is moved aside to `*.bak.<timestamp>` first)
 3. sets the floating default layout and hides the dock via the `omarchy` CLI
-4. runs [`install.d/`](install.d): the snap zones plugin (pinned + patched) and hyprexpo (via `hyprpm`)
+4. runs [`install.d/`](install.d): the snap zones plugin (pinned + patched), hyprexpo
+   (via `hyprpm`), and the michi.codes theme (palette, wallpapers, `omarchy theme set`)
 5. points the MX Master gesture button at Solaar
 
 > [!NOTE]
@@ -119,7 +158,9 @@ Then log out and back in once. `install.sh` is safe to run again. It:
 hypr/.config/hypr/       Hyprland overrides (loaded after Omarchy's defaults)
 solaar/.config/solaar/   mouse gesture rules
 bin/.local/bin/          snap-window, mx-gesture
-install.d/               third-party plugins
+theme/.config/omarchy/   T3 Code theme template + theme-set hook
+install.d/               third-party plugins, the theme
+themes/michi.codes/      the Omarchy theme's palette and wallpaper list (copied, not linked)
 patches/                 local changes to the snap zones plugin
 state/                   seed files copied (not linked) into ~/.local/state
 packages.txt             Arch packages
