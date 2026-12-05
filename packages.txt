@@ -1,0 +1,16 @@
+# Arch packages installed by install.sh (via `omarchy pkg add`).
+
+# Dotfile linking
+stow
+
+# MX Master gestures
+solaar
+
+# hyprexpo workspace overview: Hyprland's plugin manager and what it builds with
+hyprpm
+cmake
+cpio
+pkgconf
+gcc
+make
+git

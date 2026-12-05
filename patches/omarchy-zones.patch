@@ -1,0 +1,99 @@
+diff --git a/i18n/en.json b/i18n/en.json
+index aeac1dd..227f908 100644
+--- a/i18n/en.json
++++ b/i18n/en.json
+@@ -28,7 +28,7 @@
+   "layout_25-50-25": "25 \u00b7 50 \u00b7 25",
+   "layout_quarters-cols": "25 \u00b7 25 \u00b7 25 \u00b7 25",
+   "layout_grid-2x2": "Four-square grid",
+-  "layout_columns-mid50": "Four + center 50",
++  "layout_columns-mid50": "Dice five",
+   "center_half": "%1%",
+   "overlap_help": "Overlapping zones are allowed. The closest zone center under your pointer wins; occupied zones can still be used.",
+   "workspace_override": "This workspace has its own layout. Select the Workspace tab to adjust it.",
+diff --git a/layouts.json b/layouts.json
+index 4aa8ca6..b60a86c 100644
+--- a/layouts.json
++++ b/layouts.json
+@@ -167,39 +167,39 @@
+     ],
+     "columns-mid50": [
+       {
+-        "id": "q1",
+-        "x": 0,
+-        "y": 0,
+-        "w": 0.25,
+-        "h": 1
+-      },
+-      {
+-        "id": "q2",
+-        "x": 0.25,
+-        "y": 0,
+-        "w": 0.25,
+-        "h": 1
+-      },
+-      {
+-        "id": "q3",
+-        "x": 0.5,
+-        "y": 0,
+-        "w": 0.25,
+-        "h": 1
+-      },
+-      {
+-        "id": "q4",
+-        "x": 0.75,
+-        "y": 0,
+-        "w": 0.25,
+-        "h": 1
+-      },
+-      {
+-        "id": "mid50",
++        "id": "center",
+         "x": 0.25,
+         "y": 0,
+         "w": 0.5,
+         "h": 1
++      },
++      {
++        "id": "tl",
++        "x": 0,
++        "y": 0,
++        "w": 0.25,
++        "h": 0.5
++      },
++      {
++        "id": "tr",
++        "x": 0.75,
++        "y": 0,
++        "w": 0.25,
++        "h": 0.5
++      },
++      {
++        "id": "bl",
++        "x": 0,
++        "y": 0.5,
++        "w": 0.25,
++        "h": 0.5
++      },
++      {
++        "id": "br",
++        "x": 0.75,
++        "y": 0.5,
++        "w": 0.25,
++        "h": 0.5
+       }
+     ]
+   },
+diff --git a/zonesd.py b/zonesd.py
+index c88744c..3c25ee1 100755
+--- a/zonesd.py
++++ b/zonesd.py
+@@ -44,7 +44,7 @@ def resolve_work_area(mon, gap_px, layers_data, shell_cfg, dock_depth, workspace
+     dock = shell_cfg.get('dock', {})
+     dock_active = (
+         hypr.workspace_mode(workspace) == 'floating'
+-        and dock.get('visibility') != 'off'
++        and dock.get('visibility') == 'always'  # local patch: hidden dock overlays windows
+     )
+     return hypr.work_area(
+         mon,
