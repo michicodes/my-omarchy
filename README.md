@@ -75,8 +75,6 @@ Set up for a German ISO keyboard with Mac keycaps (NuPhy Air75):
   start/end, add `Shift` to select.
 - **Windows:** `Super + Q` close, `Super + H`/`M` minimize, `Super + Tab` next
   window, `Super + Ctrl + F` full screen.
-- **`Super + Space` opens the app launcher** (Spotlight); the Omarchy menu
-  moves to `Super + Alt + Space`.
 
 ### 📸 Screenshots, macOS style
 Omarchy's screenshot tool (Omasnap) on the keys a Mac uses, with `Super` as `⌘`:

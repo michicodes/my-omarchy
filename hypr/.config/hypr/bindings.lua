@@ -109,11 +109,6 @@ o.rebind("SUPER + H", "Hide (minimize to the dock)", "omarchy-hyprland-window-mi
 o.rebind("SUPER + TAB", "Next window", hl.dsp.window.cycle_next())
 o.rebind("SUPER + SHIFT + TAB", "Previous window", hl.dsp.window.cycle_next({ next = false }))
 
--- Spotlight: Super+Space opens the app launcher; the Omarchy menu moves to
--- Super+Alt+Space.
-o.rebind("SUPER + SPACE", "Apps", { ipc = "omarchy.dock.apps" })
-o.rebind("SUPER + ALT + SPACE", "Omarchy menu", { menu = "root" })
-
 -- Workspaces are switched by mouse swipe and the overview only (see
 -- workspaces.lua and mx-gesture), so free up Super + 1..0 and their
 -- move-window variants.
