@@ -84,6 +84,19 @@ index 4aa8ca6..b60a86c 100644
        }
      ]
    },
+diff --git a/zones/hypr.py b/zones/hypr.py
+index 60a552d..2b3ce4b 100644
+--- a/zones/hypr.py
++++ b/zones/hypr.py
+@@ -146,7 +146,7 @@ def geometry_snapshot():
+     replies = batch(*commands)
+     mons = json.loads(replies[0])
+     ws_list = json.loads(replies[1])
+-    ws_map = {w['id']: w for w in ws_list}
++    ws_map = {w['id']: w for w in ws_list if 'id' in w}  # local patch: special workspaces (minimized) have no id
+     layer_data = json.loads(replies[2])
+     metrics = _parse_decoration_replies(replies[3:])
+     return mons, ws_map, layer_data, metrics
 diff --git a/zonesd.py b/zonesd.py
 index c88744c..3c25ee1 100755
 --- a/zonesd.py

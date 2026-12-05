@@ -44,6 +44,8 @@ This repo patches the plugin (see [`patches/omarchy-zones.patch`](patches/omarch
   └──────┴────────────────┴──────┘
   ```
 - stop a *hidden* dock from shrinking the snap area (it only pops up on hover).
+- skip Hyprland's unnumbered special workspaces (like the one minimized windows go
+  to), which otherwise stop snapping altogether.
 
 ### ⌨️ Keyboard snapping
 [`snap-window`](bin/.local/bin/snap-window) moves the focused window to a slice
