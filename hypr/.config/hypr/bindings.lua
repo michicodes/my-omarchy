@@ -131,3 +131,7 @@ o.bind("SUPER + CTRL + SHIFT + code:12", "Screenshot: whole screen to clipboard"
 o.bind("SUPER + SHIFT + code:13", "Screenshot: window or region", "omarchy-capture-screenshot smart")
 o.bind("SUPER + CTRL + SHIFT + code:13", "Screenshot: window or region to clipboard", "omarchy-capture-screenshot smart copy")
 o.bind("SUPER + SHIFT + code:14", "Capture menu", { menu = "capture" })
+
+-- The NuPhy's lock key sends macOS's Ctrl+Cmd+Q: start the screensaver and
+-- lock on the first key or mouse move (michi.screensaver shell plugin).
+o.bind("SUPER + CTRL + code:24", "Screensaver and lock", "omarchy-shell michi.screensaver lock")

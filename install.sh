@@ -6,7 +6,7 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-STOW_PACKAGES=(hypr solaar bin theme fastfetch)
+STOW_PACKAGES=(hypr solaar bin theme fastfetch screensaver)
 
 step() { printf '\n\033[1;35m==>\033[0m \033[1m%s\033[0m\n' "$*"; }
 warn() { printf '\033[1;33mwarning:\033[0m %s\n' "$*" >&2; }
@@ -38,6 +38,10 @@ omarchy hyprland workspace layout default floating
 omarchy dock visibility hidden
 # No workspace numbers in the bar: switching is by swipe and overview.
 omarchy plugin disable omarchy.workspaces
+# The particle-network screensaver replaces Omarchy's text one.
+omarchy-toggle screensaver-off on
+omarchy-shell -q shell rescanPlugins
+omarchy plugin enable michi.screensaver
 
 step "Running install.d scripts"
 for script in "$REPO"/install.d/*.sh; do

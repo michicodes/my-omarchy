@@ -14,18 +14,15 @@ DEST="$HOME/.config/omarchy/themes/michi.codes"
 mkdir -p "$DEST/backgrounds"
 install -m 0644 "$SRC/colors.toml" "$DEST/colors.toml"
 
-while read -r name url; do
-  [[ -z $name || $name == \#* ]] && continue
-  [[ -s $DEST/backgrounds/$name ]] && continue
-  echo "  downloading $name"
-  tmp=$(mktemp --suffix=.jpg)
-  if curl -fsSL "$url" -o "$tmp"; then
-    # Strip metadata and keep very large images to a sane width.
-    magick "$tmp" -strip -resize '6000x>' -quality 90 "$DEST/backgrounds/$name"
-  else
-    echo "  warning: couldn't download $name" >&2
-  fi
-  rm -f "$tmp"
-done <"$SRC/backgrounds.txt"
+# The background: a still of the screensaver's particle network, drawn
+# at the largest screen's native size. The lock screen shows it blurred.
+size=$(hyprctl -j monitors 2>/dev/null | jq -r 'max_by(.width * .height) | "\(.width) \(.height)"' 2>/dev/null || true)
+read -r width height <<<"${size:-5120 2160}"
+echo "  drawing 0-particles.png (${width}x${height})"
+svg=$(mktemp --suffix=.svg)
+python3 "$REPO/tools/field.py" "$svg" "$width" "$height"
+rsvg-convert "$svg" -o "$DEST/backgrounds/0-particles.png"
+rm -f "$svg"
 
 omarchy theme set "michi.codes"
+omarchy theme bg set "$HOME/.local/state/omarchy/current/theme/backgrounds/0-particles.png"

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "michi.screensaver",
+  "name": "michi.codes screensaver",
+  "version": "1.0.0",
+  "author": "michi",
+  "description": "The particle network from michi.codes as an interactive screensaver: click to add particles, any key to leave.",
+  "kinds": ["service"],
+  "keepLoaded": true,
+  "entryPoints": { "service": "Service.qml" }
+}

@@ -14,3 +14,4 @@ pkgconf
 gcc
 make
 git
+librsvg
