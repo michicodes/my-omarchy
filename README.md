@@ -41,6 +41,7 @@ windows no longer break snapping.
 | `Super Q` / `H`         | close window / minimize                   |
 | `Super Tab`             | next window (`Shift`: previous)           |
 | `Super Ctrl F`          | full screen                               |
+| `Super +` / `-` / `0`   | zoom in / out / reset (monitor scaling: `Super Alt -` down) |
 | `Ctrl Super Q` (🔒 key) | screensaver, locks on the first input     |
 | `Super Shift 3`         | screenshot, whole screen                  |
 | `Super Shift 4`         | screenshot, region or window              |
