@@ -70,7 +70,7 @@ on release (which is all Solaar's built-in gestures can do):
 
 | Gesture                       | Action                              |
 | ----------------------------- | ----------------------------------- |
-| hold + swipe left / right     | previous / next workspace           |
+| hold + swipe right / left     | previous / next workspace           |
 | click, or hold + swipe up     | toggle the workspace overview       |
 
 The overview is [hyprexpo](https://github.com/sandwichfarm/hyprexpo), a

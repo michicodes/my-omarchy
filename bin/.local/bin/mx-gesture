@@ -10,7 +10,7 @@ Usage (from Solaar rules):
   mx-gesture release   button up
 
 While the button is held the pointer stays put, and:
-  swipe left / right   previous / next workspace on this monitor
+  swipe right / left   previous / next workspace on this monitor (natural direction)
   swipe up             workspace overview (hyprexpo)
   click, no swipe      workspace overview (hyprexpo)
 One action per press, like a swipe between Spaces on macOS.
@@ -115,7 +115,7 @@ def press():
             warp(*start)  # keep the pointer still while the button is held
         if not fired:
             if abs(dx) >= SWIPE_PX and abs(dx) > DOMINANCE * abs(dy):
-                workspace("+" if dx > 0 else "-")
+                workspace("-" if dx > 0 else "+")  # natural: the desktop follows your hand
                 fired = True
             elif -dy >= SWIPE_PX and -dy > DOMINANCE * abs(dx):
                 overview()
