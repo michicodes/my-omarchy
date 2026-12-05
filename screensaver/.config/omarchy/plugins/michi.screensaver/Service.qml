@@ -11,8 +11,8 @@ import qs.Commons
 //
 // It is also the desktop background: a live layer just above Omarchy's
 // wallpaper and below every window, paused while the screensaver or the lock
-// screen covers it. `omarchy-shell michi.screensaver wallpaper off` hands the
-// desktop back to the theme's wallpaper.
+// screen covers it. Off by default (the QML Canvas costs a lot of CPU while
+// visible): `omarchy-shell michi.screensaver wallpaper on` turns it on.
 //
 // `omarchy-shell michi.screensaver lock` (the keyboard's lock key) shows it
 // right away and locks the session on the first key or mouse move, before the
@@ -92,24 +92,24 @@ Item {
     stdout: StdioCollector { onStreamFinished: root.maybeShow(text) }
   }
 
-  // The live wallpaper is on unless this file exists.
-  readonly property string wallpaperOffPath: Quickshell.env("HOME") + "/.local/state/michi.screensaver/wallpaper-off"
-  property bool wallpaperOn: true
+  // The live wallpaper is on only while this file exists.
+  readonly property string wallpaperOnPath: Quickshell.env("HOME") + "/.local/state/michi.screensaver/wallpaper-on"
+  property bool wallpaperOn: false
 
   FileView {
-    id: wallpaperOff
-    path: root.wallpaperOffPath
+    id: wallpaperFlag
+    path: root.wallpaperOnPath
     watchChanges: true
     printErrors: false
-    onLoaded: root.wallpaperOn = false
-    onLoadFailed: root.wallpaperOn = true
+    onLoaded: root.wallpaperOn = true
+    onLoadFailed: root.wallpaperOn = false
     onFileChanged: reload()
   }
 
   function setWallpaper(on) {
     wallpaperWriter.command = on
-      ? ["rm", "-f", root.wallpaperOffPath]
-      : ["bash", "-c", "mkdir -p \"$(dirname \"$1\")\" && touch \"$1\"", "_", root.wallpaperOffPath]
+      ? ["bash", "-c", "mkdir -p \"$(dirname \"$1\")\" && touch \"$1\"", "_", root.wallpaperOnPath]
+      : ["rm", "-f", root.wallpaperOnPath]
     wallpaperWriter.running = true
     root.wallpaperOn = on
   }
