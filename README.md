@@ -17,7 +17,8 @@ Built against **Omarchy 4.6 / Hyprland 0.57.2**. Feel free to borrow anything.
 ### 🪟 Floating by default
 Every workspace starts in the floating layout, and Omarchy's `hyprbars`
 titlebars show up on floating windows. Gaps and borders are off; unfocused
-windows are dimmed instead so you can still tell where focus is.
+windows are dimmed instead so you can still tell where focus is. Switching
+workspaces slides sideways, like swiping between Spaces on macOS.
 
 ### 🧲 Drag-to-snap zones
 Uses the [Floating Snap Zones](https://github.com/austinwilkerson/omarchy-zones)

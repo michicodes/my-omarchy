@@ -17,6 +17,10 @@ hl.config({
   },
 })
 
+-- Slide sideways between workspaces, like swiping between Spaces on macOS.
+-- (Omarchy turns the workspace animation off by default.)
+hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "easeOutQuint", style = "slide" })
+
 -- https://wiki.hypr.land/Configuring/Basics/Variables/#general
 -- hl.config({
 --   general = {
