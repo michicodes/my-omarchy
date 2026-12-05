@@ -55,14 +55,21 @@ local function press(mods, key)
   end, { timeout = 50, type = "oneshot" })
 end
 
-local function in_terminal()
+-- Omarchy tags windows by kind (default/hypr/apps); dynamic tags end in "*".
+local function active_has_tag(...)
   local window = hl.get_active_window()
   for _, tag in ipairs((window and window.tags) or {}) do
-    if tag:gsub("%*$", "") == "terminal" then
-      return true
+    for _, wanted in ipairs({ ... }) do
+      if tag:gsub("%*$", "") == wanted then
+        return true
+      end
     end
   end
   return false
+end
+
+local function in_terminal()
+  return active_has_tag("terminal")
 end
 
 -- app = { mods, key }; term = { mods, key } or nil to do nothing in terminals.
@@ -119,13 +126,20 @@ for workspace = 1, 10 do
   hl.unbind("SUPER + SHIFT + ALT + " .. key)
 end
 
--- Cmd +/-/0 zoom (key codes for the German layout's + - 0 keys). Super+-
--- was Omarchy's "monitor scaling up", far too easy to hit by accident;
--- scaling down stays on Super+Alt+-. Below the workspace loop, which
--- unbinds Super+0.
-mac("SUPER + code:35", "Zoom in", { "CTRL", "plus" }, { "CTRL", "plus" })
-mac("SUPER + code:61", "Zoom out", { "CTRL", "minus" }, { "CTRL", "minus" })
-mac("SUPER + code:19", "Reset zoom", { "CTRL", "0" }, { "CTRL", "0" })
+-- Cmd +/-/0 zoom, in browsers only (key codes for the German layout's
+-- + - 0 keys); elsewhere the keys do nothing. Super+- was Omarchy's
+-- "monitor scaling up", far too easy to hit by accident; scaling down stays
+-- on Super+Alt+-. Below the workspace loop, which unbinds Super+0.
+local function browser_zoom(keys, description, key)
+  o.rebind(keys, description, function()
+    if active_has_tag("chromium-based-browser", "firefox-based-browser") then
+      press("CTRL", key)
+    end
+  end)
+end
+browser_zoom("SUPER + code:35", "Zoom in (browser)", "plus")
+browser_zoom("SUPER + code:61", "Zoom out (browser)", "minus")
+browser_zoom("SUPER + code:19", "Reset zoom (browser)", "0")
 
 -- macOS-style screenshots (key codes, so they work on any layout; Super+Shift+3/4/5
 -- are free since the workspace-number keys are unbound above):
