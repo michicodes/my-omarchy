@@ -39,7 +39,7 @@ windows no longer break snapping.
 | `Super` as `Cmd`        | app shortcuts send the `Ctrl` chord: `W` `T` `N` `Z` `F` `S` `O` `P` `R` `L`, `Shift T` `Shift N` `Shift Z` (terminals: `Ctrl Shift`, or nothing for undo, save…) |
 | `Super ←→` / `↑↓`       | line start/end, document start/end (`Shift` selects) |
 | `Super Q` / `H`         | close window / minimize                   |
-| `Super Tab`             | next window (`Shift`: previous)           |
+| `Super Tab`             | window switcher with live previews ([`michi.switcher`](plugins/michi.switcher)); `Super Q` in it closes the selected window |
 | `Super Ctrl F`          | full screen                               |
 | `Super +` / `-` / `0`   | browser zoom in / out / reset (monitor scaling: `Super Alt -` down) |
 | `Ctrl Super Q` (🔒 key) | screensaver, locks on the first input     |

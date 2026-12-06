@@ -113,17 +113,27 @@ mac("SUPER + SHIFT + DOWN", "Select to document end", { CS, "End" })
 -- Window keys in their macOS spots.
 o.rebind("SUPER + CTRL + F", "Full screen", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 o.rebind("SUPER + H", "Hide (minimize to the dock)", "omarchy-hyprland-window-minimize")
--- Cmd+Tab: like Omarchy's Alt+Tab, raise the window it lands on (floating
--- windows otherwise get focus but stay buried); going back lowers the one
--- it leaves, since raising would ping-pong.
-o.rebind("SUPER + TAB", "Next window", function()
-  hl.dispatch(hl.dsp.window.cycle_next())
-  hl.dispatch(hl.dsp.window.bring_to_top())
+-- Cmd+Tab: the michi.switcher shell plugin (plugins/ in this repo). Super+Tab
+-- steps forward, Super+Shift+Tab back, and letting go of Super switches; a
+-- quick tap goes straight back to the previous window. The release binds
+-- are transparent, ignore modifiers and don't consume the key, like
+-- Omarchy's bind_hold, and the plugin ignores a commit when it isn't open.
+o.rebind("SUPER + TAB", "Switch windows", hl.dsp.global("michi.switcher:next"))
+o.rebind("SUPER + SHIFT + TAB", "Switch windows back", hl.dsp.global("michi.switcher:prev"))
+-- Like Cmd+Q in the macOS switcher: with the switcher up, Super+Q closes the
+-- selected window and keeps the switcher open; otherwise it closes the
+-- focused window as usual.
+o.rebind("SUPER + Q", "Close window (selected one in the switcher)", function()
+  if #hl.get_layers({ namespace = "michi-switcher" }) > 0 then
+    hl.dispatch(hl.dsp.global("michi.switcher:quit"))
+  else
+    hl.dispatch(hl.dsp.window.close())
+  end
 end)
-o.rebind("SUPER + SHIFT + TAB", "Previous window", function()
-  hl.dispatch(hl.dsp.window.alter_zorder({ mode = "bottom" }))
-  hl.dispatch(hl.dsp.window.cycle_next({ next = false }))
-end)
+for _, key in ipairs({ "SUPER_L", "SUPER_R" }) do
+  o.bind(key, "Switch to the selected window", hl.dsp.global("michi.switcher:commit"),
+    { release = true, transparent = true, ignore_mods = true, non_consuming = true })
+end
 
 -- Workspaces are switched by mouse swipe and the overview only (see
 -- workspaces.lua and mx-gesture), so free up Super + 1..0 and their
