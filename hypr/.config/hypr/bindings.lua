@@ -113,11 +113,11 @@ mac("SUPER + SHIFT + DOWN", "Select to document end", { CS, "End" })
 -- Window keys in their macOS spots.
 o.rebind("SUPER + CTRL + F", "Full screen", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 o.rebind("SUPER + H", "Hide (minimize to the dock)", "omarchy-hyprland-window-minimize")
--- Cmd+Tab: the michi.switcher shell plugin (github.com/michicodes/omarchy-switcher,
+-- Cmd+Tab: the omarchy-switcher shell plugin (github.com/michicodes/omarchy-switcher,
 -- installed by install.d/45-switcher.sh) brings its own bindings: Super+Tab,
 -- Super+Shift+Tab, switching on Super release, and Super+Q closing the
 -- selected window while the switcher is up.
-local switcher_bindings = os.getenv("HOME") .. "/.config/omarchy/plugins/michi.switcher/hypr/switcher.lua"
+local switcher_bindings = os.getenv("HOME") .. "/.config/omarchy/plugins/omarchy-switcher/hypr/switcher.lua"
 local file = io.open(switcher_bindings)
 if file then file:close(); dofile(switcher_bindings) end
 

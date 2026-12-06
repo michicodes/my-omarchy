@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Super+Tab window switcher with live previews: the michi.switcher shell
+# Super+Tab window switcher with live previews: the omarchy-switcher shell
 # plugin from github.com/michicodes/omarchy-switcher. bindings.lua loads the
 # key bindings it ships (hypr/switcher.lua).
 #
@@ -8,7 +8,7 @@
 set -euo pipefail
 
 URL="https://github.com/michicodes/omarchy-switcher.git"
-ID="michi.switcher"
+ID="omarchy-switcher"
 TARGET="$HOME/.config/omarchy/plugins/$ID"
 
 if [[ -n ${OMARCHY_SWITCHER_DIR:-} ]]; then
