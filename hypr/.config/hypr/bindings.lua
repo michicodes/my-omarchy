@@ -155,5 +155,5 @@ o.bind("SUPER + CTRL + SHIFT + code:13", "Screenshot: window or region to clipbo
 o.bind("SUPER + SHIFT + code:14", "Capture menu", { menu = "capture" })
 
 -- The NuPhy's lock key sends macOS's Ctrl+Cmd+Q: start the screensaver and
--- lock on the first key or mouse move (michi.screensaver shell plugin).
-o.bind("SUPER + CTRL + code:24", "Screensaver and lock", "omarchy-shell michi.screensaver lock")
+-- lock on the first key or mouse move (particles.network shell plugin).
+o.bind("SUPER + CTRL + code:24", "Screensaver and lock", "omarchy-shell particles.network lock")

@@ -64,21 +64,30 @@ The overview is [hyprexpo](https://github.com/sandwichfarm/hyprexpo), installed 
 
 ### Theme: michi.codes
 Tokyo Night with teal `#29B7B3` as accent and Rosa `#F74F9E` as secondary
-([`colors.toml`](themes/michi.codes/colors.toml)). The wallpaper is a still
-of the screensaver, drawn at the screen's native size by
-[`tools/field.py`](tools/field.py) (the lock screen shows it blurred).
+([`colors.toml`](themes/michi.codes/colors.toml)). The static wallpaper is a
+still of the particle network, drawn at the screen's native size by
+[`tools/field.py`](tools/field.py) (the lock screen shows it blurred, and it
+serves as fallback when the live background is toggled off).
 T3 Code gets a matching `michi-codes` theme, rendered from the palette by an
 Omarchy [template](theme/.config/omarchy/themed/michi-t3code.json.tpl) and
 [theme-set hook](theme/.config/omarchy/hooks/theme-set.d/michi-t3code); other
 themes put T3 Code back on Omarchy's.
 
-### Logo, fastfetch, screensaver
+### Logo, fastfetch, live background & screensaver
 - [`assets/logo.svg`](assets/logo.svg), drawn by [`tools/network.py`](tools/network.py).
 - fastfetch and Omarchy's About show it as an image (kitty graphics, Ghostty).
-- The screensaver is a shell plugin,
-  [`michi.screensaver`](screensaver/.config/omarchy/plugins/michi.screensaver):
-  the animated particle network on black (particles arrive in bursts and fade
-  out), replacing Omarchy's text screensaver. Same idle timeout, inhibitors and lock.
+- Live desktop background and screensaver are powered by
+  [omarchy-particles](https://github.com/michicodes/omarchy-particles) (Rust +
+  `wgpu` + `wlr-layer-shell`), installed by
+  [`install.d/40-particles.sh`](install.d/40-particles.sh) as the
+  `particles.network` shell service plugin:
+  - Animated, clickable live desktop background on the `bottom` layer (enabled
+    by default, ~0 % CPU when occluded, follows the active Omarchy theme accent).
+  - Replaces Omarchy's text screensaver on idle with the same timeout,
+    inhibitors, and zero-flash lock handoff on `Ctrl Super Q`.
+  - Controlled via `omarchy-shell particles.network` (`show`, `lock`, `hide`,
+    `wallpaper on|off|toggle`, `reload`, `state`) and configured in
+    `~/.config/omarchy-particles/config.toml`.
 
 ![fastfetch](assets/fastfetch.png)
 
@@ -94,7 +103,7 @@ Then log out and back in. Safe to run again. It installs
 [`packages.txt`](packages.txt), links the config with
 [GNU Stow](https://www.gnu.org/software/stow/) (existing files are moved to
 `*.bak.<timestamp>`), applies the Omarchy settings, and runs
-[`install.d/`](install.d) (snap zones, hyprexpo, theme).
+[`install.d/`](install.d) (snap zones, hyprexpo, theme, omarchy-particles).
 
 > [!NOTE]
 > [`monitors.lua`](hypr/.config/hypr/monitors.lua) sets scale 2 for a 5K2K
@@ -108,15 +117,14 @@ solaar/        gesture button rules
 bin/           snap-window, mx-gesture
 theme/         T3 Code theme template + hook
 fastfetch/     fastfetch config and logo
-screensaver/   screensaver shell plugin
-install.d/     snap zones, hyprexpo, theme
+install.d/     snap zones, hyprexpo, theme, omarchy-particles
 themes/        theme palette (copied, not linked)
 patches/       snap zones patch
 state/         seed files for ~/.local/state
 tools/         logo and wallpaper generators
 ```
 
-The first six are Stow packages, linked file by file (`--no-folding`).
+The first five are Stow packages, linked file by file (`--no-folding`).
 
 ## After an Omarchy update
 
@@ -127,6 +135,7 @@ The first six are Stow packages, linked file by file (`--no-folding`).
 ## Credits
 
 [Omarchy](https://omarchy.org),
+[omarchy-particles](https://github.com/michicodes/omarchy-particles),
 [omarchy-zones](https://github.com/austinwilkerson/omarchy-zones),
 [hyprexpo](https://github.com/sandwichfarm/hyprexpo),
 [Solaar](https://github.com/pwr-Solaar/Solaar),
