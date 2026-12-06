@@ -117,7 +117,7 @@ Then log out and back in. Safe to run again. It installs
 [`install.d/`](install.d) (snap zones, hyprexpo, theme, omarchy-particles, RGB).
 
 > [!NOTE]
-> [`monitors.lua`](hypr/.config/hypr/monitors.lua) sets scale 2 for a 5K2K
+> [`monitors.lua`](hypr/.config/hypr/monitors.lua) sets scale 1.6 for a 5K2K
 > ultrawide. Adjust it for your screen.
 
 ## Layout

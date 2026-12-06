@@ -37,7 +37,7 @@
 -- hl.config({ misc = { vrr = 2 } })
 
 -- Kept from your earlier monitors.lua, which is saved as monitors.lua.bak.1796495796.
-local omarchy_monitor_scale = 2
+local omarchy_monitor_scale = 1.6
 
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = omarchy_monitor_scale })
 
