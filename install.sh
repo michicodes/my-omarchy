@@ -39,16 +39,6 @@ omarchy dock visibility hidden
 # No workspace numbers in the bar: switching is by swipe and overview.
 omarchy plugin disable omarchy.workspaces
 
-step "Linking shell plugins"
-# Shell plugins are linked as whole folders: Omarchy rejects plugins whose
-# files are symlinks, which is what stow would make.
-mkdir -p "$HOME/.config/omarchy/plugins"
-for plugin in "$REPO"/plugins/*/; do
-  id="$(basename "$plugin")"
-  ln -sfn "${plugin%/}" "$HOME/.config/omarchy/plugins/$id"
-  omarchy plugin enable "$id"
-done
-
 step "Running install.d scripts"
 for script in "$REPO"/install.d/*.sh; do
   echo "  -> $(basename "$script")"
