@@ -1,0 +1,11 @@
+{
+  "recording": "Dictating (Voxtype)",
+  "transcribing": "Transcribing (Voxtype)",
+  "inUse": "Microphone in use: %1",
+  "muted": "Microphone muted",
+  "live": "Microphone live",
+  "batteries": "Batteries",
+  "noBatteries": "No battery readings yet",
+  "charging": "charging",
+  "hint": "Click to mute/unmute the microphone"
+}

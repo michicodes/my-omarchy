@@ -1,0 +1,21 @@
+{
+  "tooltip": "KI-Nutzung — Klick für Details, Rechtsklick zum Aktualisieren, Mittelklick für das Agents-Panel",
+  "unitDay": "T",
+  "unitHour": "Std",
+  "unitMin": "Min",
+  "inPrefix": "in",
+  "notSignedIn": "nicht angemeldet",
+  "costToday": "%1 heute",
+  "cost30": "%1 30T",
+  "resetsIn": "Zurückgesetzt in %1",
+  "spendTitle": "Kosten",
+  "spendColumns": "heute / 30 Tage",
+  "spendNote": "Geschätzt zu API-Listenpreisen aus lokalen Sitzungsprotokollen (codexbar cost).",
+  "updated": "Aktualisiert %1",
+  "refreshing": "Aktualisiere…",
+  "loading": "Lade…",
+  "noCodexbar": "codexbar nicht installiert — zeige omarchy.agents-Daten",
+  "refresh": "Aktualisieren",
+  "agentsPanel": "Agents-Panel",
+  "spendNoteEur": "Geschätzt zu API-Listenpreisen aus lokalen Sitzungsprotokollen (codexbar cost), umgerechnet zum EZB-Kurs 1 € = %1 $ (%2)."
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "michi.agents-inline",
+  "name": "Inline Agent Usage",
+  "version": "1.2.0",
+  "author": "michi",
+  "description": "CodexBar-style AI usage in the bar: limits, pace, provider status and spend (Claude, Codex, Antigravity)",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Inline Agent Usage",
+    "description": "Inline AI limits and spend from the CodexBar CLI, with omarchy.agents as fallback",
+    "category": "AI",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "providers": [
+        "claude",
+        "codex",
+        "antigravity"
+      ],
+      "showUnready": false,
+      "showCost": true,
+      "refreshSeconds": 180,
+      "currency": "EUR"
+    },
+    "schema": [
+      {
+        "key": "showUnready",
+        "type": "boolean",
+        "label": "Show providers before login",
+        "defaultValue": false
+      },
+      {
+        "key": "showCost",
+        "type": "boolean",
+        "label": "Show spend (today / 30 days)",
+        "defaultValue": true
+      },
+      {
+        "key": "refreshSeconds",
+        "type": "number",
+        "label": "Refresh interval (seconds, min 60)",
+        "defaultValue": 180
+      },
+      {
+        "key": "currency",
+        "type": "string",
+        "label": "Spend currency (EUR or USD)",
+        "defaultValue": "EUR"
+      }
+    ]
+  }
+}

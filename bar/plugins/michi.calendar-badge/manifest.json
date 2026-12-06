@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "michi.calendar-badge",
+  "name": "Calendar Badge",
+  "version": "1.0.0",
+  "author": "michi",
+  "description": "Mac-style mini calendar icon (weekday header + day number) that opens Omarchy's calendar popup",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Calendar Badge",
+    "description": "Compact teal-capped calendar badge showing weekday and day of month",
+    "category": "Time",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

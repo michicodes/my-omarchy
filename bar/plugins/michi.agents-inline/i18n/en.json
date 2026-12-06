@@ -1,0 +1,21 @@
+{
+  "tooltip": "AI usage — click for details, right-click to refresh, middle-click for the Agents panel",
+  "unitDay": "d",
+  "unitHour": "h",
+  "unitMin": "m",
+  "inPrefix": "in",
+  "notSignedIn": "not signed in",
+  "costToday": "%1 today",
+  "cost30": "%1 30d",
+  "resetsIn": "Resets in %1",
+  "spendTitle": "Spend",
+  "spendColumns": "today / 30 days",
+  "spendNote": "Estimated at API list prices from local session logs (codexbar cost).",
+  "updated": "Updated %1",
+  "refreshing": "Refreshing…",
+  "loading": "Loading…",
+  "noCodexbar": "codexbar not installed — showing omarchy.agents data",
+  "refresh": "Refresh",
+  "agentsPanel": "Agents panel",
+  "spendNoteEur": "Estimated at API list prices from local session logs (codexbar cost), converted at the ECB rate €1 = $%1 (%2)."
+}

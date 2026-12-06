@@ -1,0 +1,11 @@
+{
+  "recording": "Diktat läuft (Voxtype)",
+  "transcribing": "Transkribiere (Voxtype)",
+  "inUse": "Mikrofon in Benutzung: %1",
+  "muted": "Mikrofon stumm",
+  "live": "Mikrofon aktiv",
+  "batteries": "Akkus",
+  "noBatteries": "Noch keine Akkustände",
+  "charging": "lädt",
+  "hint": "Klick schaltet das Mikrofon stumm/laut"
+}

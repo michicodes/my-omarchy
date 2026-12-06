@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "michi.status",
+  "name": "Mic & Batteries",
+  "version": "1.0.0",
+  "author": "michi",
+  "description": "Microphone state (muted, in use, Voxtype dictating) and low device batteries; hidden while there's nothing to say",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Mic & Batteries",
+    "description": "Mic mute/recording and low batteries (Solaar, Bluetooth)",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": { "batteryThreshold": 20, "batteryIntervalSec": 600, "showMuted": true },
+    "schema": [
+      { "key": "batteryThreshold", "type": "number", "label": "Show a battery at or below (%)", "defaultValue": 20 },
+      { "key": "batteryIntervalSec", "type": "number", "label": "Battery check interval (seconds)", "defaultValue": 600 },
+      { "key": "showMuted", "type": "boolean", "label": "Show the muted microphone", "defaultValue": true }
+    ]
+  }
+}

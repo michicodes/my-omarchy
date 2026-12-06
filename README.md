@@ -89,6 +89,54 @@ themes put T3 Code back on Omarchy's.
     `wallpaper on|off|toggle`, `reload`, `state`) and configured in
     `~/.config/omarchy-particles/config.toml`.
 
+### Menu bar
+A Mac-style menu bar (iStat Menus look) built from five shell plugins in
+[`bar/plugins/`](bar/plugins), with the layout in [`bar/layout.json`](bar/layout.json)
+(right section; Bluetooth, network, audio, snap zones etc. live in the tray
+drawer `<`). Installed by [`install.d/60-bar.sh`](install.d/60-bar.sh), which
+links the plugin folders, so edits in the repo show up on the bar live.
+
+```
+< 🎙  ✳ 5h 26% in 4h 7m   ⋀ G5h 16% …   € 42.69 today   ●     ↑ 1.1 KB/s  [cpu][gpu]  9.7 GB  104 GB  C 43°  55W  ⚡ €0.21 today  -1° ◐  18:33  SU
+      W 64% in 10h 27m     GW 19% …     78.15 30d     19ms  ↓ 2.5 KB/s              52.2 GB 201 GB  G 40°  35%     €3.40 month  93%         6
+```
+
+All blocks share one rhythm: 8.5 px padding a side (17 px between blocks, as
+Omarchy pads its own text widgets) and 5 px between an icon and its text.
+Colors: teal = theme accent, rosa = the theme's `magenta`.
+
+| Plugin | Shows | Data |
+| --- | --- | --- |
+| [`michi.status`](bar/plugins/michi.status) | Mic: red with a pulsing dot while dictating (Voxtype), teal while transcribing, rosa while an app records, dimmed when muted (click toggles mute). Device batteries at ≤ 20 %. Hidden otherwise. | `voxtype status --follow`, PipeWire (`wpctl`, `pactl subscribe`), `solaar show` every 10 min, BlueZ |
+| [`michi.agents-inline`](bar/plugins/michi.agents-inline) | Claude and Antigravity limits (5 h / weekly; Antigravity's Gemini and Claude/GPT pools), colored by pace: rosa = over pace, teal = on pace, default = in reserve. Status-page incident dot on the icon. Spend today / 30 days in €. Click: details card; right-click: refresh; middle-click: Omarchy's Agents panel. Codex appears once `codex login` is done. | [CodexBar CLI](https://github.com/steipete/CodexBar) (`codexbar usage`, `codexbar cost`) every 3 min via [`codexbar-feed.py`](bar/plugins/michi.agents-inline/codexbar-feed.py); `omarchy.agents` snapshots as fallback |
+| [`michi.istat`](bar/plugins/michi.istat) | Ping, network ↑/↓, CPU and GPU history graphs, RAM used/available, disk used/free, CPU/GPU temperatures, power (CPU + GPU W) over CPU fan %, electricity cost today / this month. Click: details card (all fans, kWh, month projection); right-click: btop. | [`collector.py`](bar/plugins/michi.istat/collector.py) every 2 s: `/proc`, hwmon (`k10temp`, `amdgpu` PPT, `nct6687` fans), `nvidia-smi`, `ping` |
+| [`michi.weather`](bar/plugins/michi.weather) | Temperature over humidity and the moon phase; click opens Omarchy's forecast. | Clone of `omarchy.weather` with a compact bar face |
+| [`michi.calendar-badge`](bar/plugins/michi.calendar-badge) | Weekday / day badge; click opens the calendar. | — |
+
+Notes:
+- **Antigravity spend** counts conversations from the standalone `agy` and the
+  ones T3 Code runs: the feed links both into
+  `~/.cache/michi-agents-inline/agy-home/` (read-only links) and points
+  `codexbar cost` at it.
+- **Euro**: CodexBar reports USD; the feed converts at the ECB daily reference
+  rate (fetched at most every 12 h, cached in `~/.cache/michi-agents-inline/fx.json`).
+  `"currency": "USD"` on the widget switches back.
+- **Electricity cost** integrates the measured watts into kWh per day
+  (`~/.cache/michi-istat/energy.json`) at `pricePerKwh` (default 0.35 €/kWh).
+  The sensors only see CPU + GPU; set `extraWatts` to the rest of the wall
+  draw (board, RAM, drives, PSU loss) once measured with a power meter. The
+  month projection appears after two days of tracking.
+- **Fans** need the out-of-tree `nct6687d-dkms-git` driver (MSI MAG B650
+  TOMAHAWK's NCT6687 isn't in the kernel); the script installs it only on MSI
+  boards and loads it at boot via `/etc/modules-load.d/nct6687.conf`. Without
+  it the readout falls back to the GPU fan (0 % while the RTX 4080 idles).
+- Widget options (per widget in `shell.json`, e.g.
+  `omarchy bar set michi.istat pricePerKwh 0.32`): `michi.istat`:
+  `pricePerKwh`, `extraWatts`, `fanSource` (`cpu`/`max`/`gpu`), `showTemps`,
+  `showEnergyCost`, `pingHost`; `michi.agents-inline`: `currency`,
+  `refreshSeconds`, `showCost`, `showUnready`; `michi.status`:
+  `batteryThreshold`, `showMuted`.
+
 ### PC RGB lighting
 Headless [OpenRGB](https://openrgb.org) SDK server (`openrgb-server.service`)
 plus [`rgb`](bin/.local/bin/rgb) (`rgb.service`), enabled by
@@ -114,7 +162,8 @@ Then log out and back in. Safe to run again. It installs
 [`packages.txt`](packages.txt), links the config with
 [GNU Stow](https://www.gnu.org/software/stow/) (existing files are moved to
 `*.bak.<timestamp>`), applies the Omarchy settings, and runs
-[`install.d/`](install.d) (snap zones, hyprexpo, theme, omarchy-particles, RGB).
+[`install.d/`](install.d) (snap zones, hyprexpo, theme, omarchy-particles, RGB,
+menu bar).
 
 > [!NOTE]
 > [`monitors.lua`](hypr/.config/hypr/monitors.lua) sets scale 1.6 for a 5K2K
@@ -129,7 +178,8 @@ bin/           snap-window, mx-gesture, rgb
 theme/         T3 Code theme template + theme-set hooks
 fastfetch/     fastfetch config and logo
 rgb/           systemd user units for OpenRGB server and rgb
-install.d/     snap zones, hyprexpo, theme, omarchy-particles, RGB
+install.d/     snap zones, hyprexpo, theme, omarchy-particles, RGB, menu bar
+bar/           menu bar plugins (linked) and bar layout
 themes/        theme palette (copied, not linked)
 patches/       snap zones patch
 state/         seed files for ~/.local/state
@@ -141,12 +191,19 @@ The first six are Stow packages, linked file by file (`--no-folding`).
 ## After an Omarchy update
 
 - Hyprland updated: `hyprpm update`.
+- Kernel updated: DKMS rebuilds the fan driver; if that fails until
+  `nct6687d-dkms-git` catches up, the fan readout shows the GPU fan.
+- `michi.weather` is a clone of `omarchy.weather`; if the built-in one gains
+  fixes, re-clone (`omarchy plugin clone omarchy.weather`) and carry over
+  `BarWidget.qml`.
 - Snap zones are pinned in [`install.d/10-zones.sh`](install.d/10-zones.sh);
   bump `PIN` and check the patch still applies.
 
 ## Credits
 
 [Omarchy](https://omarchy.org),
+[CodexBar](https://github.com/steipete/CodexBar),
+[nct6687d](https://github.com/Fred78290/nct6687d),
 [omarchy-particles](https://github.com/michicodes/omarchy-particles),
 [omarchy-zones](https://github.com/austinwilkerson/omarchy-zones),
 [hyprexpo](https://github.com/sandwichfarm/hyprexpo),

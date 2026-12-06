@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "id": "michi.istat",
+  "name": "iStat Telemetry",
+  "version": "1.2.0",
+  "author": "michi",
+  "description": "Compact Mac iStat Menus-style system telemetry strip (ping, network, CPU/GPU graphs, RAM, disk, power)",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "iStat Telemetry",
+    "description": "Compact two-line telemetry strip with sparkline history graphs",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "intervalSec": 2,
+      "pingHost": "1.1.1.1",
+      "secondaryColor": "",
+      "diskPath": "/",
+      "powerBottom": "fan",
+      "showPing": true,
+      "showNet": true,
+      "showCpu": true,
+      "showGpu": true,
+      "showMem": true,
+      "showDisk": true,
+      "showPower": true,
+      "fanSource": "cpu",
+      "showTemps": true,
+      "showEnergyCost": true,
+      "pricePerKwh": 0.35,
+      "extraWatts": 0
+    },
+    "schema": [
+      {
+        "key": "intervalSec",
+        "type": "integer",
+        "label": "Sample interval (seconds)",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "defaultValue": 2
+      },
+      {
+        "key": "pingHost",
+        "type": "string",
+        "label": "Ping host",
+        "defaultValue": "1.1.1.1"
+      },
+      {
+        "key": "secondaryColor",
+        "type": "string",
+        "label": "Secondary accent hex (empty = theme magenta)",
+        "defaultValue": ""
+      },
+      {
+        "key": "diskPath",
+        "type": "string",
+        "label": "Disk mount path",
+        "defaultValue": "/"
+      },
+      {
+        "key": "powerBottom",
+        "type": "enum",
+        "label": "Power bottom line",
+        "options": [
+          "fan",
+          "temp"
+        ],
+        "defaultValue": "fan"
+      },
+      {
+        "key": "showPing",
+        "type": "boolean",
+        "label": "Show ping",
+        "defaultValue": true
+      },
+      {
+        "key": "showNet",
+        "type": "boolean",
+        "label": "Show network speed",
+        "defaultValue": true
+      },
+      {
+        "key": "showCpu",
+        "type": "boolean",
+        "label": "Show CPU graph",
+        "defaultValue": true
+      },
+      {
+        "key": "showGpu",
+        "type": "boolean",
+        "label": "Show GPU graph",
+        "defaultValue": true
+      },
+      {
+        "key": "showMem",
+        "type": "boolean",
+        "label": "Show memory",
+        "defaultValue": true
+      },
+      {
+        "key": "showDisk",
+        "type": "boolean",
+        "label": "Show disk",
+        "defaultValue": true
+      },
+      {
+        "key": "showPower",
+        "type": "boolean",
+        "label": "Show power & fan/temp",
+        "defaultValue": true
+      },
+      {
+        "key": "fanSource",
+        "type": "enum",
+        "label": "Fan shown under the wattage",
+        "options": [
+          "cpu",
+          "max",
+          "gpu"
+        ],
+        "defaultValue": "cpu"
+      },
+      {
+        "key": "showTemps",
+        "type": "boolean",
+        "label": "Show CPU/GPU temperatures",
+        "defaultValue": true
+      },
+      {
+        "key": "showEnergyCost",
+        "type": "boolean",
+        "label": "Show electricity cost",
+        "defaultValue": true
+      },
+      {
+        "key": "pricePerKwh",
+        "type": "number",
+        "label": "Electricity price (\u20ac/kWh)",
+        "defaultValue": 0.35
+      },
+      {
+        "key": "extraWatts",
+        "type": "number",
+        "label": "Watts not seen by sensors (board, RAM, drives, PSU loss)",
+        "defaultValue": 0
+      }
+    ]
+  }
+}
