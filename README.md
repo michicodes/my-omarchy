@@ -89,6 +89,17 @@ themes put T3 Code back on Omarchy's.
     `wallpaper on|off|toggle`, `reload`, `state`) and configured in
     `~/.config/omarchy-particles/config.toml`.
 
+### PC RGB lighting
+Headless [OpenRGB](https://openrgb.org) SDK server (`openrgb-server.service`)
+plus [`rgb`](bin/.local/bin/rgb) (`rgb.service`), enabled by
+[`install.d/50-rgb.sh`](install.d/50-rgb.sh):
+- MSI Mystic Light `JRAINBOW2` (fans, AIO pump rim, 24-pin cable, GPU pillar):
+  steady Teal with two opposing 15 % Rosa arcs twisting at calm, gently varying
+  speeds (~10 % brightness).
+- Kingston Fury DDR5 RAM: dim static split (left stick Teal, right stick Rosa).
+- Follows Omarchy theme switches live via the
+  [`rgb` theme-set hook](theme/.config/omarchy/hooks/theme-set.d/rgb).
+
 ![fastfetch](assets/fastfetch.png)
 
 ## Install
@@ -103,7 +114,7 @@ Then log out and back in. Safe to run again. It installs
 [`packages.txt`](packages.txt), links the config with
 [GNU Stow](https://www.gnu.org/software/stow/) (existing files are moved to
 `*.bak.<timestamp>`), applies the Omarchy settings, and runs
-[`install.d/`](install.d) (snap zones, hyprexpo, theme, omarchy-particles).
+[`install.d/`](install.d) (snap zones, hyprexpo, theme, omarchy-particles, RGB).
 
 > [!NOTE]
 > [`monitors.lua`](hypr/.config/hypr/monitors.lua) sets scale 2 for a 5K2K
@@ -114,17 +125,18 @@ Then log out and back in. Safe to run again. It installs
 ```
 hypr/          Hyprland overrides
 solaar/        gesture button rules
-bin/           snap-window, mx-gesture
-theme/         T3 Code theme template + hook
+bin/           snap-window, mx-gesture, rgb
+theme/         T3 Code theme template + theme-set hooks
 fastfetch/     fastfetch config and logo
-install.d/     snap zones, hyprexpo, theme, omarchy-particles
+rgb/           systemd user units for OpenRGB server and rgb
+install.d/     snap zones, hyprexpo, theme, omarchy-particles, RGB
 themes/        theme palette (copied, not linked)
 patches/       snap zones patch
 state/         seed files for ~/.local/state
 tools/         logo and wallpaper generators
 ```
 
-The first five are Stow packages, linked file by file (`--no-folding`).
+The first six are Stow packages, linked file by file (`--no-folding`).
 
 ## After an Omarchy update
 

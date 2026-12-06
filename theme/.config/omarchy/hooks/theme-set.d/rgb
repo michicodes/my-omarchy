@@ -1,0 +1,6 @@
+#!/bin/bash
+# Retint PC ARGB lighting live whenever the Omarchy theme changes.
+set -euo pipefail
+
+systemctl --user is-active --quiet rgb.service 2>/dev/null || exit 0
+systemctl --user reload rgb.service 2>/dev/null || true

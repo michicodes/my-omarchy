@@ -14,4 +14,8 @@ pkgconf
 gcc
 make
 git
+# Wallpaper SVG rendering
 librsvg
+
+# PC ARGB lighting (Mystic Light + Kingston RAM)
+openrgb
