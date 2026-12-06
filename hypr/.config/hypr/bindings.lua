@@ -113,8 +113,17 @@ mac("SUPER + SHIFT + DOWN", "Select to document end", { CS, "End" })
 -- Window keys in their macOS spots.
 o.rebind("SUPER + CTRL + F", "Full screen", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 o.rebind("SUPER + H", "Hide (minimize to the dock)", "omarchy-hyprland-window-minimize")
-o.rebind("SUPER + TAB", "Next window", hl.dsp.window.cycle_next())
-o.rebind("SUPER + SHIFT + TAB", "Previous window", hl.dsp.window.cycle_next({ next = false }))
+-- Cmd+Tab: like Omarchy's Alt+Tab, raise the window it lands on (floating
+-- windows otherwise get focus but stay buried); going back lowers the one
+-- it leaves, since raising would ping-pong.
+o.rebind("SUPER + TAB", "Next window", function()
+  hl.dispatch(hl.dsp.window.cycle_next())
+  hl.dispatch(hl.dsp.window.bring_to_top())
+end)
+o.rebind("SUPER + SHIFT + TAB", "Previous window", function()
+  hl.dispatch(hl.dsp.window.alter_zorder({ mode = "bottom" }))
+  hl.dispatch(hl.dsp.window.cycle_next({ next = false }))
+end)
 
 -- Workspaces are switched by mouse swipe and the overview only (see
 -- workspaces.lua and mx-gesture), so free up Super + 1..0 and their
