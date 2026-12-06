@@ -76,3 +76,4 @@ rm -rf "${XDG_STATE_HOME:-$HOME/.local/state}/michi.screensaver"
 omarchy-shell -q shell rescanPlugins
 omarchy plugin enable "$ID"
 omarchy-shell -q shell reloadPlugins
+omarchy-shell -q particles.network reload 2>/dev/null || true
