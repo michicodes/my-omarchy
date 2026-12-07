@@ -31,17 +31,25 @@ POLL_S = 0.004
 MAX_HOLD_S = 10  # stop tracking even if the release never arrives
 
 RUNTIME = Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp")) / "mx-gesture"
-SOCKET = (
-    Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp"))
-    / "hypr"
-    / os.environ.get("HYPRLAND_INSTANCE_SIGNATURE", "")
-    / ".socket.sock"
-)
+
+
+def find_hypr_socket():
+    base = Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp")) / "hypr"
+    sig = os.environ.get("HYPRLAND_INSTANCE_SIGNATURE", "")
+    if sig:
+        sock = base / sig / ".socket.sock"
+        if sock.exists():
+            return sock
+    # Fallback if Solaar's env predates a Hyprland restart
+    candidates = sorted(base.glob("*/.socket.sock"), key=lambda p: p.stat().st_mtime, reverse=True)
+    if candidates:
+        return candidates[0]
+    return base / sig / ".socket.sock"
 
 
 def hypr(command):
     with socket.socket(socket.AF_UNIX) as s:
-        s.connect(str(SOCKET))
+        s.connect(str(find_hypr_socket()))
         s.sendall(command.encode())
         out = b""
         while chunk := s.recv(4096):

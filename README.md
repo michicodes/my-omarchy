@@ -51,7 +51,9 @@ windows no longer break snapping.
 Layout: German (Mac).
 
 ### MX Master gestures
-[Solaar](https://github.com/pwr-Solaar/Solaar) passes the gesture button to
+[Solaar](https://github.com/pwr-Solaar/Solaar) (run via `solaar.service` and
+[`solaar-run`](bin/.local/bin/solaar-run) to keep key diversion applied across
+wake-ups and host switches) passes the gesture button to
 [`mx-gesture`](bin/.local/bin/mx-gesture), which acts on the swipe, not on
 release.
 
@@ -173,8 +175,8 @@ menu bar).
 
 ```
 hypr/          Hyprland overrides
-solaar/        gesture button rules
-bin/           snap-window, mx-gesture, rgb
+solaar/        gesture button rules and solaar.service
+bin/           snap-window, mx-gesture, solaar-run, rgb
 theme/         T3 Code theme template + theme-set hooks
 fastfetch/     fastfetch config and logo
 rgb/           systemd user units for OpenRGB server and rgb

@@ -1,0 +1,13 @@
+[Unit]
+Description=Solaar Logitech Receiver Manager (with MX Master 4 diversion fix)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/solaar-run
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

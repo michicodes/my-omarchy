@@ -1,0 +1,98 @@
+#!/usr/bin/python3
+"""Run Solaar with fixes for MX Master 4 key-diversion persistence.
+
+Works around two upstream Solaar 1.1.20 issues without touching /usr/lib:
+1. On MX Master 4, volatile `divert-keys` resets to Regular after host switches
+   (e.g. MacBook <-> Omarchy) or sleep/wake while CONFIG_CHANGE (0x0020) keeps
+   its previous cookie, causing `Device.apply_settings_if_needed()` to skip
+   re-applying settings. We replace cookie dedup with a short 2s burst cooldown
+   so every genuine reconnect/reconfig re-applies settings.
+2. During initial startup, a race before `device.features` finishes populating
+   can cause `divert-keys` to silently fail while `_record_config_cookie()`
+   still runs. We verify diverted keys after activation and retry once if needed.
+"""
+
+from __future__ import annotations
+
+import logging
+import sys
+import threading
+import time
+
+logger = logging.getLogger("solaar-run")
+
+BURST_COOLDOWN_S = 2.0
+
+
+def _verify_divert_keys(device) -> None:
+    """Re-apply divert-keys once if any persisted diverted key reads back Regular."""
+    try:
+        if not device.online or not device.persister:
+            return
+        saved = device.persister.get("divert-keys")
+        if not isinstance(saved, dict) or not any(v != 0 for v in saved.values()):
+            return
+        setting = next((s for s in (device.settings or []) if s.name == "divert-keys"), None)
+        if setting is None:
+            return
+        live = setting.read(cached=False) or {}
+        if any(live.get(k) != v for k, v in saved.items() if v != 0):
+            logger.info("%s: divert-keys drifted (live=%s, saved=%s) — re-applying", device, live, saved)
+            setting.write(saved, save=False)
+    except Exception as exc:
+        logger.warning("%s: divert-keys verify failed: %s", device, exc)
+
+
+def _install_patches() -> None:
+    try:
+        from logitech_receiver import device as lr_device
+        from logitech_receiver import settings as lr_settings
+    except Exception as exc:
+        logger.warning("Could not import logitech_receiver to patch: %s", exc)
+        return
+
+    Device = lr_device.Device
+    last_apply: dict[int, float] = {}
+
+    if hasattr(Device, "apply_settings_if_needed"):
+        def apply_settings_if_needed_patched(self):
+            if not self.online:
+                return False
+            now = time.monotonic()
+            key = id(self)
+            if now - last_apply.get(key, 0.0) < BURST_COOLDOWN_S:
+                return False
+            last_apply[key] = now
+            logger.info("%s: re-applying device settings (bypassing stale config cookie)", self)
+            lr_settings.apply_all_settings(self)
+            if hasattr(self, "_record_config_cookie"):
+                self._record_config_cookie()
+            return True
+
+        Device.apply_settings_if_needed = apply_settings_if_needed_patched
+
+    orig_changed = Device.changed
+
+    def changed_patched(self, active=None, alert=0, reason=None, push=False):
+        was_active = getattr(self, "_active", None)
+        res = orig_changed(self, active=active, alert=alert, reason=reason, push=push)
+        if active and not was_active:
+            last_apply[id(self)] = time.monotonic()
+            # Verify divert-keys stuck after the initial startup feature-discovery race settles.
+            threading.Timer(2.0, _verify_divert_keys, args=(self,)).start()
+        return res
+
+    Device.changed = changed_patched
+
+
+def main() -> int:
+    _install_patches()
+    from solaar.gtk import main as solaar_main
+
+    if len(sys.argv) == 1:
+        sys.argv.extend(["--window=hide", "--restart-on-wake-up"])
+    return solaar_main()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
