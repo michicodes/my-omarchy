@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Keep Ardia's signed nightly repository in /etc/pacman.conf. Omarchy rewrites
+# that file on `omarchy refresh pacman` and channel switches, then runs this.
+# install.d/70-ardia.sh trusts the signing key and runs this the first time.
+set -euo pipefail
+
+conf=/etc/pacman.conf
+grep -q '^\[ardia-nightly\]' "$conf" && exit 0
+
+# $arch is for pacman to expand, not the shell.
+# shellcheck disable=SC2016
+printf '\n%s\n%s\n%s\n' \
+  '[ardia-nightly]' \
+  'SigLevel = Required TrustedOnly' \
+  'Server = https://ardia.dev/arch/nightly/$arch' |
+  sudo tee -a "$conf" >/dev/null

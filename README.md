@@ -165,7 +165,7 @@ Then log out and back in. Safe to run again. It installs
 [GNU Stow](https://www.gnu.org/software/stow/) (existing files are moved to
 `*.bak.<timestamp>`), applies the Omarchy settings, and runs
 [`install.d/`](install.d) (snap zones, hyprexpo, theme, omarchy-particles, RGB,
-menu bar).
+menu bar, Ardia).
 
 > [!NOTE]
 > [`monitors.lua`](hypr/.config/hypr/monitors.lua) sets scale 1.6 for a 5K2K
@@ -180,7 +180,8 @@ bin/           snap-window, mx-gesture, solaar-run, rgb
 theme/         T3 Code theme template + theme-set hooks
 fastfetch/     fastfetch config and logo
 rgb/           systemd user units for OpenRGB server and rgb
-install.d/     snap zones, hyprexpo, theme, omarchy-particles, RGB, menu bar
+ardia/         hook that keeps Ardia's pacman repository configured
+install.d/     snap zones, hyprexpo, theme, omarchy-particles, RGB, menu bar, Ardia
 bar/           menu bar plugins (linked) and bar layout
 themes/        theme palette (copied, not linked)
 patches/       snap zones patch
@@ -188,7 +189,7 @@ state/         seed files for ~/.local/state
 tools/         logo and wallpaper generators
 ```
 
-The first six are Stow packages, linked file by file (`--no-folding`).
+The first seven are Stow packages, linked file by file (`--no-folding`).
 
 ## After an Omarchy update
 
