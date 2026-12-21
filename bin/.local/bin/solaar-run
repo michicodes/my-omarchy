@@ -9,7 +9,9 @@ Works around two upstream Solaar 1.1.20 issues without touching /usr/lib:
    so every genuine reconnect/reconfig re-applies settings.
 2. During initial startup, a race before `device.features` finishes populating
    can cause `divert-keys` to silently fail while `_record_config_cookie()`
-   still runs. We verify diverted keys after activation and retry once if needed.
+   still runs, and the mouse can also reset itself shortly after the settings
+   were pushed. We verify diverted keys several times after every (re)connect
+   or reconfig request, and re-apply all settings if they drifted.
 """
 
 from __future__ import annotations
@@ -22,10 +24,13 @@ import time
 logger = logging.getLogger("solaar-run")
 
 BURST_COOLDOWN_S = 2.0
+VERIFY_DELAYS_S = (2, 10, 30, 60)  # after the latest connect/reconfig event
+
+_verify_timers: dict[int, list[threading.Timer]] = {}
 
 
 def _verify_divert_keys(device) -> None:
-    """Re-apply divert-keys once if any persisted diverted key reads back Regular."""
+    """Re-apply all settings if any persisted diverted key reads back Regular."""
     try:
         if not device.online or not device.persister:
             return
@@ -34,13 +39,33 @@ def _verify_divert_keys(device) -> None:
             return
         setting = next((s for s in (device.settings or []) if s.name == "divert-keys"), None)
         if setting is None:
+            logger.warning("%s: divert-keys setting not available yet", device)
             return
+        # Even read(cached=False) returns each key's memoized flags, which only say
+        # what Solaar last wrote. Drop them so the mouse itself is asked.
+        for key in device.keys or ():
+            key._mapping_flags = None
         live = setting.read(cached=False) or {}
         if any(live.get(k) != v for k, v in saved.items() if v != 0):
-            logger.info("%s: divert-keys drifted (live=%s, saved=%s) — re-applying", device, live, saved)
-            setting.write(saved, save=False)
+            logger.warning("%s: divert-keys drifted (live=%s, saved=%s), re-applying settings", device, live, saved)
+            from logitech_receiver import settings as lr_settings
+
+            saved = dict(saved)
+            lr_settings.apply_all_settings(device)
+            setting.write(saved, save=False)  # the uncached read above replaced the cached value
     except Exception as exc:
         logger.warning("%s: divert-keys verify failed: %s", device, exc)
+
+
+def _schedule_verify(device) -> None:
+    """(Re)start the series of checks for this device."""
+    for timer in _verify_timers.pop(id(device), []):
+        timer.cancel()
+    timers = [threading.Timer(delay, _verify_divert_keys, args=(device,)) for delay in VERIFY_DELAYS_S]
+    _verify_timers[id(device)] = timers
+    for timer in timers:
+        timer.daemon = True
+        timer.start()
 
 
 def _install_patches() -> None:
@@ -58,6 +83,7 @@ def _install_patches() -> None:
         def apply_settings_if_needed_patched(self):
             if not self.online:
                 return False
+            _schedule_verify(self)  # also covers requests the cooldown drops
             now = time.monotonic()
             key = id(self)
             if now - last_apply.get(key, 0.0) < BURST_COOLDOWN_S:
@@ -78,14 +104,19 @@ def _install_patches() -> None:
         res = orig_changed(self, active=active, alert=alert, reason=reason, push=push)
         if active and not was_active:
             last_apply[id(self)] = time.monotonic()
-            # Verify divert-keys stuck after the initial startup feature-discovery race settles.
-            threading.Timer(2.0, _verify_divert_keys, args=(self,)).start()
+            _schedule_verify(self)
         return res
 
     Device.changed = changed_patched
 
 
 def main() -> int:
+    # Solaar only prints errors; send our own messages to the journal regardless.
+    handler = logging.StreamHandler()
+    handler.setFormatter(logging.Formatter("%(name)s: %(message)s"))
+    logger.addHandler(handler)
+    logger.setLevel(logging.INFO)
+    logger.propagate = False
     _install_patches()
     from solaar.gtk import main as solaar_main
 
