@@ -43,6 +43,7 @@ windows no longer break snapping.
 | `Super Ctrl F`          | full screen                               |
 | `Super +` / `-` / `0`   | browser zoom in / out / reset (monitor scaling: `Super Alt -` down) |
 | `Ctrl Super Q` (🔒 key) | screensaver, locks on the first input     |
+| `Super Shift E` / `C`   | mail / calendar (`Super Shift Alt E`: new email) |
 | `Super Shift 3`         | screenshot, whole screen                  |
 | `Super Shift 4`         | screenshot, region or window              |
 | `Super Shift 5`         | capture menu                              |
@@ -139,6 +140,14 @@ Notes:
   `refreshSeconds`, `showCost`, `showUnready`; `michi.status`:
   `batteryThreshold`, `showMuted`.
 
+### Mail and calendar
+[Mailspring](https://getmailspring.com) and [renCal](https://github.com/t4t5/rencal),
+installed by [`install.d/80-mail-calendar.sh`](install.d/80-mail-calendar.sh) as
+the default apps for mailto links and calendar files. Both follow the Omarchy
+theme live: renCal by itself, Mailspring through a pinned
+[omamail](https://github.com/pc799/omamail) (template, theme-set hook, theme).
+On a new machine, start and quit Mailspring once and run the script again.
+
 ### PC RGB lighting
 Headless [OpenRGB](https://openrgb.org) SDK server (`openrgb-server.service`)
 plus [`rgb`](bin/.local/bin/rgb) (`rgb.service`), enabled by
@@ -165,7 +174,7 @@ Then log out and back in. Safe to run again. It installs
 [GNU Stow](https://www.gnu.org/software/stow/) (existing files are moved to
 `*.bak.<timestamp>`), applies the Omarchy settings, and runs
 [`install.d/`](install.d) (snap zones, hyprexpo, theme, omarchy-particles, RGB,
-menu bar, Ardia).
+menu bar, Ardia, mail and calendar).
 
 > [!NOTE]
 > [`monitors.lua`](hypr/.config/hypr/monitors.lua) sets scale 1.6 for a 5K2K
@@ -181,7 +190,7 @@ theme/         T3 Code theme template + theme-set hooks
 fastfetch/     fastfetch config and logo
 rgb/           systemd user units for OpenRGB server and rgb
 ardia/         hook that keeps Ardia's pacman repository configured
-install.d/     snap zones, hyprexpo, theme, omarchy-particles, RGB, menu bar, Ardia
+install.d/     snap zones, hyprexpo, theme, omarchy-particles, RGB, menu bar, Ardia, mail
 bar/           menu bar plugins (linked) and bar layout
 themes/        theme palette (copied, not linked)
 patches/       snap zones patch
@@ -209,6 +218,7 @@ The first seven are Stow packages, linked file by file (`--no-folding`).
 [nct6687d](https://github.com/Fred78290/nct6687d),
 [omarchy-particles](https://github.com/michicodes/omarchy-particles),
 [omarchy-zones](https://github.com/austinwilkerson/omarchy-zones),
+[omamail](https://github.com/pc799/omamail),
 [hyprexpo](https://github.com/sandwichfarm/hyprexpo),
 [Solaar](https://github.com/pwr-Solaar/Solaar),
 [particles.js](https://github.com/VincentGarreau/particles.js).
