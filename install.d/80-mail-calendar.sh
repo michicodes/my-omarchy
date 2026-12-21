@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Mail and calendar: Mailspring and renCal (both AUR), as the default apps for
-# mailto links and calendar files. bindings.lua puts them on Omarchy's own
-# Email and Calendar keys.
+# Mail and calendar: Mailspring (AUR), also the default app for mailto links.
+# bindings.lua puts it on Omarchy's own Email and Calendar keys, autostart.lua
+# starts it hidden, so mail and calendar alerts arrive.
 #
-# renCal follows the Omarchy theme by itself. Mailspring gets there through
-# omamail (template, theme-set hook and Mailspring theme), pinned to a reviewed
-# commit. This does what omamail's install.sh does, except:
+# It follows the Omarchy theme through omamail (template, theme-set hook and
+# Mailspring theme), pinned to a reviewed commit. This does what omamail's
+# install.sh does, except:
 #   - its live-reload plugin is left out: Mailspring 2 watches the theme folder
 #     itself, and a plugin can read all mail
 #   - core.theme is set here: omamail's hook skips a config that has none yet
@@ -19,10 +19,24 @@ THEME="$HOME/.config/Mailspring/packages/omarchy"
 CONFIG="$HOME/.config/Mailspring/config.json"
 
 omarchy pkg add tidy # libtidy: needed by Mailspring's sync engine, missing from the AUR package's depends
-omarchy pkg aur add mailspring-bin rencal-bin
+omarchy pkg aur add mailspring-bin
 
-xdg-mime default mailspring.desktop x-scheme-handler/mailto
-xdg-mime default renCal.desktop text/calendar
+# Mailspring registers itself for mailto as Mailspring.desktop, but the AUR
+# package installs mailspring.desktop, so links would go to another app. Give
+# it a hidden launcher under the name it expects.
+apps="$HOME/.local/share/applications"
+mkdir -p "$apps"
+cat >"$apps/Mailspring.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Mailspring
+Exec=mailspring %U
+Icon=mailspring
+NoDisplay=true
+MimeType=x-scheme-handler/mailto;x-scheme-handler/mailspring;
+EOF
+update-desktop-database "$apps"
+xdg-mime default Mailspring.desktop x-scheme-handler/mailto x-scheme-handler/mailspring
 
 [[ -d $SRC/.git ]] || git clone --quiet "$URL" "$SRC"
 git -C "$SRC" cat-file -e "$PIN^{commit}" 2>/dev/null || git -C "$SRC" fetch --quiet origin

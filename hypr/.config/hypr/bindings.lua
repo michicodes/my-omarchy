@@ -146,11 +146,11 @@ browser_zoom("SUPER + code:35", "Zoom in (browser)", "plus")
 browser_zoom("SUPER + code:61", "Zoom out (browser)", "minus")
 browser_zoom("SUPER + code:19", "Reset zoom (browser)", "0")
 
--- Mail and calendar on Omarchy's own keys (were: HEY's web apps). Mailspring
--- and renCal are installed by install.d/80-mail-calendar.sh.
-o.rebind("SUPER + SHIFT + E", "Email", { launch = "mailspring", focus = "^mailspring$" })
+-- Mail and calendar on Omarchy's own keys (were: HEY's web apps), both in
+-- Mailspring, installed by install.d/80-mail-calendar.sh.
+o.rebind("SUPER + SHIFT + E", "Email", { launch = "mailspring mailspring://open-inbox" })
 o.rebind("SUPER + SHIFT + ALT + E", "New email", { launch = "mailspring mailto:" })
-o.rebind("SUPER + SHIFT + C", "Calendar", { launch = "rencal", focus = "^rencal$" })
+o.rebind("SUPER + SHIFT + C", "Calendar", { launch = "mailspring mailspring://open-calendar" })
 
 -- macOS-style screenshots (key codes, so they work on any layout; Super+Shift+3/4/5
 -- are free since the workspace-number keys are unbound above):

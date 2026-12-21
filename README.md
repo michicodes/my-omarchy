@@ -141,11 +141,11 @@ Notes:
   `batteryThreshold`, `showMuted`.
 
 ### Mail and calendar
-[Mailspring](https://getmailspring.com) and [renCal](https://github.com/t4t5/rencal),
-installed by [`install.d/80-mail-calendar.sh`](install.d/80-mail-calendar.sh) as
-the default apps for mailto links and calendar files. Both follow the Omarchy
-theme live: renCal by itself, Mailspring through a pinned
-[omamail](https://github.com/pc799/omamail) (template, theme-set hook, theme).
+[Mailspring](https://getmailspring.com), installed by
+[`install.d/80-mail-calendar.sh`](install.d/80-mail-calendar.sh) as the default
+app for mailto links and started hidden at login. It follows the Omarchy theme
+live through a pinned [omamail](https://github.com/pc799/omamail) (template,
+theme-set hook, theme).
 On a new machine, start and quit Mailspring once and run the script again.
 
 ### PC RGB lighting
