@@ -34,10 +34,44 @@
 -- hl.monitor({ output = "DP-2", mode = "preferred", position = "auto", scale = 1, bitdepth = 10 })
 
 -- Variable refresh rate (0 = off, 1 = always, 2 = fullscreen only, 3 = fullscreen games/video).
--- hl.config({ misc = { vrr = 2 } })
+-- SDR apps are decoded with gamma 2.2, like a normal monitor shows them; the
+-- sRGB curve would lift dark areas to grey on an OLED.
+hl.config({
+  misc = { vrr = 2 },
+  render = {
+    cm_sdr_eotf = "gamma22",
+  },
+})
 
 -- Kept from your earlier monitors.lua, which is saved as monitors.lua.bak.1796495796.
 local omarchy_monitor_scale = 1.6
 
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = omarchy_monitor_scale })
+
+-- LG UltraGear 45GX950A (5K2K WOLED): always HDR, so games and desktop share one
+-- mode and nothing switches. The monitor's own menu is on "Gamer 1" with Peak
+-- Brightness "High": brighter in dark scenes, because the monitor stretches the
+-- whole curve there. If the desktop's brightness ever shifts with its content,
+-- that is why; "Low" is the steady, most accurate setting.
+--
+-- The sdr* values say how SDR windows look in HDR:
+-- - white at 203 nits. The panel holds about 260 full screen, so large white
+--   windows never make it dim. Hyprland also tells color-managed apps (Chrome,
+--   Electron) that white is 203; another value here would set them apart.
+-- - black at 0.005, which maps to a pixel that is off.
+-- - saturation 1.0: the panel already leans a little oversaturated in HDR.
+-- Peak (603 nits) and frame average (276) come from the monitor's EDID. Leave
+-- them on "High" too: it brightens the picture, not the range of the signal.
+hl.monitor({
+  output = "DP-3",
+  mode = "preferred",
+  position = "auto",
+  scale = omarchy_monitor_scale,
+  bitdepth = 10,
+  cm = "hdr",
+  sdrbrightness = 1.0,
+  sdrsaturation = 1.0,
+  sdr_min_luminance = 0.005,
+  sdr_max_luminance = 203,
+})
 

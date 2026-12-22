@@ -183,7 +183,8 @@ only while recording, which leaves 1.2 GB of video memory to games).
 
 > [!NOTE]
 > [`monitors.lua`](hypr/.config/hypr/monitors.lua) sets scale 1.6 for a 5K2K
-> ultrawide. Adjust it for your screen.
+> ultrawide and keeps the LG 45GX950A OLED in HDR all the time, with SDR white at
+> 203 nits. Adjust it for your screen.
 
 ## Layout
 
