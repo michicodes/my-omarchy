@@ -21,6 +21,15 @@ hl.config({
 -- (Omarchy turns the workspace animation off by default.)
 hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "easeOutQuint", style = "slide" })
 
+-- Unfullscreen a window if another window on the same workspace gets focus,
+-- rather than letting a floating window take over fullscreen. (Fullscreen apps
+-- on their own workspace stay fullscreen when you switch away.)
+hl.config({
+  misc = {
+    on_focus_under_fullscreen = 2,
+  },
+})
+
 -- https://wiki.hypr.land/Configuring/Basics/Variables/#general
 -- hl.config({
 --   general = {

@@ -14,6 +14,8 @@ Built against **Omarchy 4.6 / Hyprland 0.57.2**.
   unfocused windows are dimmed.
 - Four workspaces. Workspace switching slides sideways; `Super + 1…0` are
   unbound and the bar shows no workspace numbers.
+- Workspace 4 belongs to games: they open there full screen, and other windows
+  stay on 1 to 3 while one runs.
 - Dock hidden until hovered.
 
 ### Snap zones
@@ -36,6 +38,8 @@ windows no longer break snapping.
 | `Ctrl Alt Return`       | window full screen (again: restore)       |
 | `Ctrl Alt ←` / `→`      | left third / right two-thirds             |
 | `Ctrl Alt ↑` / `↓`      | left half / right half                    |
+| `Ctrl Alt Shift ←` / `→` | move window to previous / next workspace   |
+| `Ctrl Alt 1…4`          | move window to that workspace             |
 | `Super` as `Cmd`        | app shortcuts send the `Ctrl` chord: `W` `T` `N` `Z` `F` `S` `O` `P` `R` `L`, `Shift T` `Shift N` `Shift Z` (terminals: `Ctrl Shift`, or nothing for undo, save…) |
 | `Super ←→` / `↑↓`       | line start/end, document start/end (`Shift` selects) |
 | `Super Q` / `H`         | close window / minimize                   |

@@ -32,6 +32,7 @@
 -- Remove these lines to give the keys back to applications.
 if o.dictation_installed and o.dictation_installed() then
   o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  o.bind("CTRL + SHIFT + code:47", "Toggle dictation", "omarchy-dictation toggle")
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 end
 
@@ -111,7 +112,13 @@ mac("SUPER + SHIFT + UP", "Select to document start", { CS, "Home" })
 mac("SUPER + SHIFT + DOWN", "Select to document end", { CS, "End" })
 
 -- Window keys in their macOS spots.
-o.rebind("SUPER + CTRL + F", "Full screen", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+o.rebind("SUPER + CTRL + F", "Full screen", function()
+  local window = hl.get_active_window()
+  if window and o.mark_manual_fullscreen_toggle then
+    o.mark_manual_fullscreen_toggle(window)
+  end
+  hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+end, { dont_inhibit = true })
 o.rebind("SUPER + H", "Hide (minimize to the dock)", "omarchy-hyprland-window-minimize")
 -- Cmd+Tab: the omarchy-switcher shell plugin (github.com/michicodes/omarchy-switcher,
 -- installed by install.d/45-switcher.sh) brings its own bindings: Super+Tab,
@@ -119,7 +126,13 @@ o.rebind("SUPER + H", "Hide (minimize to the dock)", "omarchy-hyprland-window-mi
 -- selected window while the switcher is up.
 local switcher_bindings = os.getenv("HOME") .. "/.config/omarchy/plugins/omarchy-switcher/hypr/switcher.lua"
 local file = io.open(switcher_bindings)
-if file then file:close(); dofile(switcher_bindings) end
+if file then
+  file:close()
+  dofile(switcher_bindings)
+  -- Never let a fullscreen game inhibit the app switcher.
+  o.rebind("SUPER + TAB", "Switch windows", hl.dsp.global("omarchy-switcher:next"), { dont_inhibit = true })
+  o.rebind("SUPER + SHIFT + TAB", "Switch windows back", hl.dsp.global("omarchy-switcher:prev"), { dont_inhibit = true })
+end
 
 -- Workspaces are switched by mouse swipe and the overview only (see
 -- workspaces.lua and mx-gesture), so free up Super + 1..0 and their
@@ -129,6 +142,51 @@ for workspace = 1, 10 do
   hl.unbind("SUPER + " .. key)
   hl.unbind("SUPER + SHIFT + " .. key)
   hl.unbind("SUPER + SHIFT + ALT + " .. key)
+end
+
+-- Move the focused window between workspaces 1..4 (matching workspaces.lua
+-- and mx-gesture): Ctrl+Alt+Shift+Left/Right slides to the adjacent workspace,
+-- Ctrl+Alt+1..4 jumps directly. While a fullscreen game reserves workspace 4,
+-- non-game windows stay within workspaces 1..3.
+local MAX_WORKSPACE = 4
+
+local function max_workspace_for(window)
+  if o.game_workspace_reserved and o.game_workspace_reserved() and window and not o.has_tag(window, "game") then
+    return MAX_WORKSPACE - 1
+  end
+  return MAX_WORKSPACE
+end
+
+local function move_window_to(target)
+  return function()
+    local window = hl.get_active_window()
+    if not window then return end
+    if target > max_workspace_for(window) then return end
+    o.workspaces.move_window(target)()
+  end
+end
+
+local function move_window_step(step)
+  return function()
+    local window = hl.get_active_window()
+    local monitor = hl.get_active_monitor()
+    if not window or not monitor then return end
+    local current = (window.workspace and window.workspace.id) or (monitor.active_workspace and monitor.active_workspace.id)
+    if not current or current < 1 then return end
+    local slot = ((current - 1) % o.workspaces.slots) + 1
+    local target = math.max(1, math.min(max_workspace_for(window), slot + step))
+    if target ~= slot then
+      o.workspaces.move_window(target)()
+    end
+  end
+end
+
+o.bind("CTRL + ALT + SHIFT + LEFT", "Move window to previous workspace", move_window_step(-1), { dont_inhibit = true })
+o.bind("CTRL + ALT + SHIFT + RIGHT", "Move window to next workspace", move_window_step(1), { dont_inhibit = true })
+
+for workspace = 1, MAX_WORKSPACE do
+  local key = "code:" .. tostring(workspace + 9)
+  o.bind("CTRL + ALT + " .. key, "Move window to workspace " .. workspace, move_window_to(workspace), { dont_inhibit = true })
 end
 
 -- Cmd +/-/0 zoom, in browsers only (key codes for the German layout's
@@ -168,3 +226,5 @@ o.bind("SUPER + SHIFT + code:14", "Capture menu", { menu = "capture" })
 -- The NuPhy's lock key sends macOS's Ctrl+Cmd+Q: start the screensaver and
 -- lock on the first key or mouse move (particles.network shell plugin).
 o.bind("SUPER + CTRL + code:24", "Screensaver and lock", "omarchy-shell particles.network lock")
+
+hl.bind("SHIFT + SUPER + 2", hl.dsp.global("com.t3tools.T3Code:capture-window"))
