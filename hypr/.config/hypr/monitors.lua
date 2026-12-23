@@ -41,6 +41,10 @@ hl.config({
   render = {
     cm_sdr_eotf = "gamma22",
   },
+  -- Hardware cursor: the monitor overlays the pointer, so it stays smooth while
+  -- a game keeps the GPU busy. Hyprland's default (2, auto) picks a software
+  -- cursor here and redraws the 5K picture for every pointer move.
+  cursor = { no_hardware_cursors = 0 },
 })
 
 -- Kept from your earlier monitors.lua, which is saved as monitors.lua.bak.1796495796.
