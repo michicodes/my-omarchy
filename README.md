@@ -162,6 +162,14 @@ plus [`rgb`](bin/.local/bin/rgb) (`rgb.service`), enabled by
 - Kingston Fury DDR5 RAM: dim static split (left stick Teal, right stick Rosa).
 - Follows Omarchy theme switches live via the
   [`rgb` theme-set hook](theme/.config/omarchy/hooks/theme-set.d/rgb).
+- Goes dark while the file `$XDG_RUNTIME_DIR/rgb-off` exists and returns to
+  the lighting above once it is gone.
+
+### AI mode
+While a local [Basalt](https://github.com/jesdga95/basalt) model is loaded,
+[`basalt-pause`](bin/.local/bin/basalt-pause) (`basalt-pause.service`) turns off
+the live particle background and all PC lighting. Both return about 30 seconds
+after the model is unloaded. A background switched off by hand stays off.
 
 ![fastfetch](assets/fastfetch.png)
 
@@ -191,12 +199,13 @@ only while recording, which leaves 1.2 GB of video memory to games).
 ```
 hypr/          Hyprland overrides
 solaar/        gesture button rules and solaar.service
-bin/           snap-window, mx-gesture, solaar-run, rgb
+bin/           snap-window, mx-gesture, solaar-run, rgb, basalt-pause
 theme/         T3 Code theme template + theme-set hooks
 fastfetch/     fastfetch config and logo
 rgb/           systemd user units for OpenRGB server and rgb
+basalt/        systemd user unit for AI mode
 ardia/         hook that keeps Ardia's pacman repository configured
-install.d/     snap zones, hyprexpo, theme, omarchy-particles, RGB, menu bar, Ardia, mail, dictation
+install.d/     snap zones, hyprexpo, theme, omarchy-particles, RGB, menu bar, Ardia, mail, dictation, AI mode
 bar/           menu bar plugins (linked) and bar layout
 themes/        theme palette (copied, not linked)
 patches/       snap zones patch

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# AI mode: while a Basalt model is loaded, the live particle background and the PC lighting are off.
+# Both return afterwards. A background you switched off by hand stays off, and the lighting returns
+# exactly as `rgb` draws it, because `rgb` only holds black while the flag file exists.
+set -u
+proc=${BASALT_PROC:-basalt}   # engine process; exists only while a model is loaded
+grace=${BASALT_GRACE:-30}     # seconds without a model before things return (model switches)
+mark=$HOME/.local/state/particles.network/off-by-basalt
+lights_off=$XDG_RUNTIME_DIR/rgb-off
+wallpaper() { omarchy-shell particles.network "$@" 2>/dev/null; }
+
+handled=0 gone=0
+while :; do
+  if pgrep -u "$UID" -x "$proc" >/dev/null; then
+    gone=0
+    [[ -e $lights_off ]] || : >"$lights_off"
+    if ((!handled)); then
+      case $(wallpaper state | jq -r .wallpaper 2>/dev/null) in
+        true) mkdir -p "${mark%/*}" && touch "$mark" && [[ $(wallpaper wallpaper off) == off ]] && handled=1 ;;
+        false) handled=1 ;;
+      esac  # anything else: the shell is not up yet, try again
+    fi
+  else
+    handled=0
+    if [[ -e $mark || -e $lights_off ]] && (((gone += 3) >= grace)); then
+      rm -f "$lights_off"
+      if [[ -e $mark ]]; then
+        [[ $(wallpaper wallpaper on) == on ]] && rm -f "$mark"
+      fi
+    fi
+  fi
+  sleep 3
+done

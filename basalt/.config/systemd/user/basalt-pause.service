@@ -1,0 +1,14 @@
+[Unit]
+Description=Turn off the live background and PC lighting while a Basalt model is loaded
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/basalt-pause
+# Never leave the lighting off when nothing is left to turn it back on.
+ExecStopPost=/usr/bin/rm -f %t/rgb-off
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=graphical-session.target

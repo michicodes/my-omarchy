@@ -14,6 +14,10 @@ Hardware layout (MSI MAG B650 TOMAHAWK WIFI + Kingston Fury DDR5):
 Reads the active Omarchy theme on startup and on SIGHUP. Uses LED-calibrated
 Electric Teal + Electric Rosa for the `michi.codes` theme, and auto-calibrates
 `accent` + `magenta` from colors.toml for any other theme.
+
+While the file $XDG_RUNTIME_DIR/rgb-off exists, every LED is dark. Removing it
+brings the normal lighting back. `basalt-pause` uses this while a local AI
+model is loaded; the file does not survive a reboot.
 """
 
 from __future__ import annotations
@@ -48,6 +52,9 @@ MSI_ZONE_SIZE = 60
 ACTIVE_LEDS = 32
 
 THEME_STATE_DIR = Path.home() / ".local/state/omarchy/current"
+
+OFF_FLAG = Path(os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}") / "rgb-off"
+BLACK = (0, 0, 0)
 
 reload_requested = False
 stop_requested = False
@@ -264,6 +271,23 @@ def init_hardware(info: dict, ram_left: tuple[int, int, int], ram_right: tuple[i
     return msi_idx, len(leds), jr2_start
 
 
+def stay_dark(client: OpenRGBClient, info: dict, msi_idx: int | None, msi_total: int):
+    """Hold every LED black until OFF_FLAG is gone.
+
+    Repeats the black frame now and then, because a theme change can light the devices again.
+    """
+    ram_idx = info["ram"]
+    next_write = 0.0
+    while OFF_FLAG.exists() and not stop_requested:
+        if time.monotonic() >= next_write:
+            if ram_idx is not None:
+                client.update_leds(ram_idx, [BLACK] * len(info["devices"][ram_idx]["leds"]))
+            if msi_idx is not None:
+                client.update_leds(msi_idx, [BLACK] * msi_total)
+            next_write = time.monotonic() + 5.0
+        time.sleep(0.5)
+
+
 class OrganicTwinTwist:
     """Full primary base (70%) + two opposing 15%/15% secondary arcs twisting at calm organic speeds."""
 
@@ -343,19 +367,30 @@ def main():
         try:
             primary, secondary, ram_left, ram_right = load_theme_palette()
             info = wait_for_devices(timeout=45.0)
-            msi_idx, msi_total, jr2_start = init_hardware(info, ram_left, ram_right)
+            dark = OFF_FLAG.exists()
+            msi_idx, msi_total, jr2_start = init_hardware(
+                info, BLACK if dark else ram_left, BLACK if dark else ram_right)
+            client = OpenRGBClient()
             if msi_idx is None:
-                # Only RAM present; sleep until SIGHUP or stop
-                while not stop_requested and not reload_requested:
+                # Only RAM present; sleep until SIGHUP, a switch to dark, or stop
+                if dark:
+                    stay_dark(client, info, None, 0)
+                while not stop_requested and not reload_requested and not dark and not OFF_FLAG.exists():
                     time.sleep(1.0)
                 reload_requested = False
                 continue
 
-            client = OpenRGBClient()
             msi_buf = [(0, 0, 0)] * msi_total
             last = time.monotonic()
 
             while not stop_requested:
+                if OFF_FLAG.exists():
+                    stay_dark(client, info, msi_idx, msi_total)
+                    if stop_requested:
+                        break
+                    reload_requested = True  # restores the RAM colors for the current theme
+                    last = time.monotonic()
+
                 if reload_requested:
                     reload_requested = False
                     primary, secondary, ram_left, ram_right = load_theme_palette()
