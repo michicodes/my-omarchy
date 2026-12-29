@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "models": [
+    {
+      "alias": "muse-stq3",
+      "model": "~/.local/share/basalt-ada/models/Muse-Glimmer-1.5-30B-STQ-3.00bpw-Attn3.50.basalt",
+      "gpu": 0,
+      "max-context": 65536,
+      "fit-max-tokens": true,
+      "kv": "int8",
+      "vram-reserve-mib": 300,
+      "spec": 16,
+      "answer-room": 8192,
+      "idle-unload": 600
+    },
+    {
+      "alias": "qwen4-stq4",
+      "model": "~/.local/share/basalt-ada/models/Qwen4-35B-A3B-STQ-4.000bpw-24GB.basalt",
+      "gpu": 0,
+      "max-context": 131072,
+      "fit-max-tokens": true,
+      "kv": "int8",
+      "ple-io": "direct",
+      "answer-room": 16384,
+      "idle-unload": 600
+    },
+    {
+      "alias": "flashnext-iq3",
+      "model": "~/.local/share/basalt-ada/models/Qwen3.8-FN-UD-IQ3_XXS.basalt",
+      "gpu": 0,
+      "max-context": 131072,
+      "fit-max-tokens": true,
+      "kv": "int8",
+      "ple-io": "direct",
+      "ram-reserve-mib": 6144,
+      "answer-room": 16384,
+      "idle-unload": 600
+    }
+  ],
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8080,
+    "lazy": true,
+    "max-loaded-models": 1
+  }
+}

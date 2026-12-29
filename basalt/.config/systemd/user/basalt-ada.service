@@ -1,0 +1,13 @@
+[Unit]
+Description=Basalt-Ada local LLM inference server
+
+[Service]
+Type=exec
+WorkingDirectory=%h/.local/opt/basalt-ada-0.11.0-ada.4
+Environment=LD_LIBRARY_PATH=%h/.local/opt/basalt-ada-0.11.0-ada.4/cublas
+ExecStart=%h/.local/opt/basalt-ada-0.11.0-ada.4/bin/basalt serve --config %h/.config/basalt-ada/config.json
+Restart=on-failure
+RestartSec=10s
+
+[Install]
+WantedBy=default.target
