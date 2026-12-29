@@ -18,13 +18,20 @@ sudo install -d -m 755 /usr/local/libexec
 sudo tee /usr/local/libexec/omarchy-ai-server-tty >/dev/null <<'EOF'
 #!/usr/bin/env bash
 set -u
-uid=${1:?missing uid}
+user=${1:?missing user}
+uid=${2:?missing uid}
 run_dir="/run/user/$uid"
 
 # Keep PC lighting dark for the entire duration of AI Server Mode.
 if [[ -d "$run_dir" ]]; then
   install -o "$uid" -g "$uid" -m 644 /dev/null "$run_dir/ai-server-mode"
   install -o "$uid" -g "$uid" -m 644 /dev/null "$run_dir/rgb-off"
+fi
+
+# Restart basalt-ada so any stale "failed" model state from desktop VRAM limits is cleared.
+if [[ -S "$run_dir/bus" ]]; then
+  runuser -u "$user" -- env XDG_RUNTIME_DIR="$run_dir" DBUS_SESSION_BUS_ADDRESS="unix:path=$run_dir/bus" \
+    systemctl --user restart basalt-ada.service 2>/dev/null || true
 fi
 
 chvt 1 2>/dev/null || true
@@ -55,7 +62,7 @@ After=systemd-user-sessions.service
 
 [Service]
 Type=simple
-ExecStart=/usr/local/libexec/omarchy-ai-server-tty ${USER_UID}
+ExecStart=/usr/local/libexec/omarchy-ai-server-tty ${USER_NAME} ${USER_UID}
 ExecStopPost=/usr/bin/rm -f /run/user/${USER_UID}/ai-server-mode
 StandardInput=tty
 StandardOutput=tty

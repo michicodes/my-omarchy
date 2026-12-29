@@ -8,7 +8,7 @@
       "max-context": 65536,
       "fit-max-tokens": true,
       "kv": "int8",
-      "vram-reserve-mib": 300,
+      "vram-reserve-mib": 100,
       "spec": 16,
       "answer-room": 8192,
       "idle-unload": 600
