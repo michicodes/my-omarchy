@@ -6,10 +6,10 @@
   "small_model": "basalt/muse-stq3",
   "providers": {
     "basalt": {
-      "name": "Basalt (Local)",
+      "name": "Basalt (basalt.michi.codes)",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
-        "baseURL": "http://127.0.0.1:8080/v1",
+        "baseURL": "https://basalt.michi.codes/v1",
         "apiKey": "{file:~/.config/basalt-ada/api-key}"
       },
       "compatibility": {
