@@ -7,14 +7,15 @@ proc=${BASALT_PROC:-basalt}   # engine process; exists only while a model is loa
 grace=${BASALT_GRACE:-30}     # seconds without a model before things return (model switches)
 mark=$HOME/.local/state/particles.network/off-by-basalt
 lights_off=$XDG_RUNTIME_DIR/rgb-off
+ai_mode=$XDG_RUNTIME_DIR/ai-server-mode
 wallpaper() { omarchy-shell particles.network "$@" 2>/dev/null; }
 
 handled=0 gone=0
 while :; do
-  if pgrep -u "$UID" -x "$proc" >/dev/null; then
+  if [[ -e $ai_mode ]] || pgrep -u "$UID" -x "$proc" >/dev/null; then
     gone=0
     [[ -e $lights_off ]] || : >"$lights_off"
-    if ((!handled)); then
+    if [[ ! -e $ai_mode ]] && ((!handled)); then
       case $(wallpaper state | jq -r .wallpaper 2>/dev/null) in
         true) mkdir -p "${mark%/*}" && touch "$mark" && [[ $(wallpaper wallpaper off) == off ]] && handled=1 ;;
         false) handled=1 ;;

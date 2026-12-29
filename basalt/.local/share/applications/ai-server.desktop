@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=AI Server Mode
+Comment=Stop desktop GUI and PC lights to dedicate full GPU VRAM to Basalt-Ada (press Enter on TTY to return)
+Exec=ai-server on
+Icon=preferences-system-power
+Terminal=false
+Categories=System;Utility;

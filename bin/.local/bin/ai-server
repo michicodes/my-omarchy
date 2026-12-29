@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Toggle headless AI Server Mode on Omarchy:
+#   on     - stop greetd/Hyprland, turn off PC lighting, blank monitor, keep Basalt-Ada running
+#   off    - restore greetd/Hyprland and normal lighting
+#   status - show current mode, Basalt-Ada status, and free GPU VRAM
+set -euo pipefail
+
+cmd=${1:-status}
+case "$cmd" in
+  on)
+    exec sudo /usr/bin/systemctl start --no-block ai-server-tty.service
+    ;;
+  off)
+    exec sudo /usr/bin/systemctl start --no-block greetd.service
+    ;;
+  status)
+    if systemctl is-active --quiet ai-server-tty.service; then
+      echo "AI Server Mode: ACTIVE (headless — press ENTER on TTY1 or run 'ai-server off' to return)"
+    else
+      echo "AI Server Mode: inactive (desktop running)"
+    fi
+    echo "Basalt-Ada:     $(systemctl --user is-active basalt-ada.service 2>/dev/null || echo inactive)"
+    if command -v nvidia-smi >/dev/null 2>&1; then
+      echo -n "GPU VRAM:       "
+      nvidia-smi --query-gpu=memory.used,memory.free,memory.total --format=csv,noheader
+    fi
+    ;;
+  *)
+    echo "Usage: ai-server {on|off|status}" >&2
+    exit 2
+    ;;
+esac
